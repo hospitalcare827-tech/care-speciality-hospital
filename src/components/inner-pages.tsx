@@ -12,9 +12,16 @@ import {
 } from "@/components/hospital-sections";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { hospital, specialties, directions } from "@/lib/hospital-data";
+import breadcrumbImage from "@/assets/clinical_breadcrub.png";
+import specialRoomPhoto from "@/assets/image-1.jpg";
+import icuPhoto from "@/assets/image-2.jpg";
+import opdPhoto from "@/assets/image-3.jpg";
+import ceremonyPhoto from "@/assets/image-4.jpg";
+import groupPhoto from "@/assets/image-5.jpg";
+import teamPhoto from "@/assets/image-6.jpg";
+import officePhoto from "@/assets/image-7.jpg";
 import aboutPhoto from "@/assets/stock/about-intro.jpg";
 import patientPhoto from "@/assets/stock/patient-info.jpg";
-import contactPhoto from "@/assets/stock/contact.jpg";
 import previewHallway from "@/assets/stock/gallery-preview-a.jpg";
 import previewConsultation from "@/assets/stock/gallery-preview-b.jpg";
 import galleryExterior from "@/assets/stock/gallery-exterior.jpg";
@@ -36,23 +43,25 @@ export function InnerPage({
 }) {
   return (
     <>
-      <nav
-        aria-label="Breadcrumb"
-        className="page-wrap flex flex-wrap gap-3 py-4 text-sm text-muted-foreground"
-      >
-        <Link to="/">Home</Link>
-        <span aria-hidden="true">/</span>
-        {parent && (
-          <>
-            <Link to={parent === "doctors" ? "/doctors" : "/specialities"}>
-              {parent === "doctors" ? "Doctors" : "Specialities"}
-            </Link>
-            <span aria-hidden="true">/</span>
-          </>
-        )}
-        <span aria-current="page">{title}</span>
-      </nav>
-      <PageIntro eyebrow={hospital.shortLocation} title={title} description={description} />
+      <div className="inner-page-banner" style={{ backgroundImage: `url(${breadcrumbImage})` }}>
+        <nav
+          aria-label="Breadcrumb"
+          className="page-wrap flex flex-wrap gap-3 py-4 text-sm text-foreground"
+        >
+          <Link to="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          {parent && (
+            <>
+              <Link to={parent === "doctors" ? "/doctors" : "/specialities"}>
+                {parent === "doctors" ? "Doctors" : "Specialities"}
+              </Link>
+              <span aria-hidden="true">/</span>
+            </>
+          )}
+          <span aria-current="page">{title}</span>
+        </nav>
+        <PageIntro eyebrow={hospital.shortLocation} title={title} description={description} />
+      </div>
       {children}
     </>
   );
@@ -140,7 +149,13 @@ export function SpecialityPage({ service }: { service: (typeof specialties)[numb
     ],
     trauma: [
       "How do I reach the hospital for an urgent concern?",
-      "Call +91 9960060698 directly to discuss available trauma services.",
+      <>
+        Call{" "}
+        <a className="action-link" href={hospital.phoneLink}>
+          {hospital.phone}
+        </a>{" "}
+        directly to discuss available trauma services.
+      </>,
     ],
     opd: [
       "How can I check OPD timings?",
@@ -209,13 +224,9 @@ export function findDoctor(slug: string) {
 
 export function DoctorsPage() {
   const [query, setQuery] = useState("");
-  const [service, setService] = useState("");
-  const results = doctorProfiles.filter(
-    (doctor) =>
-      (!service || service === doctor.slug) &&
-      `${doctor.name} ${doctor.service} ${doctor.qualifications}`
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+  const search = query.trim().toLowerCase();
+  const results = doctorProfiles.filter((doctor) =>
+    `${doctor.name} ${doctor.service} ${doctor.qualifications}`.toLowerCase().includes(search),
   );
   return (
     <InnerPage
@@ -233,21 +244,6 @@ export function DoctorsPage() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by name or service"
             />
-          </label>
-          <label className="grid gap-2 font-semibold">
-            Filter by speciality
-            <select
-              className="field"
-              value={service}
-              onChange={(event) => setService(event.target.value)}
-            >
-              <option value="">All specialities</option>
-              {specialties.map((item) => (
-                <option key={item.slug} value={item.slug}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
           </label>
         </div>
         <p role="status" className="mb-5 text-sm text-muted-foreground">
@@ -304,7 +300,7 @@ export function DoctorPage({ doctor }: { doctor: NonNullable<ReturnType<typeof f
   );
 }
 
-export function Faq({ items }: { items: readonly (readonly [string, string])[] }) {
+export function Faq({ items }: { items: readonly (readonly [string, ReactNode])[] }) {
   return (
     <div className="max-w-3xl">
       <h2 className="section-title mb-6">Frequently asked questions</h2>
@@ -368,7 +364,49 @@ const galleryPreview = [
   },
 ];
 
-const galleryPhotos = [
+const galleryPhotos: { src: string; alt: string; title: string; hospitalPhoto?: boolean }[] = [
+  {
+    src: specialRoomPhoto,
+    alt: "Two blue patient beds in the special room",
+    title: "Special room",
+    hospitalPhoto: true,
+  },
+  {
+    src: icuPhoto,
+    alt: "Hospital beds and medical equipment in the intensive care unit",
+    title: "Intensive care unit",
+    hospitalPhoto: true,
+  },
+  {
+    src: opdPhoto,
+    alt: "Consultation desks and chairs in the outpatient department",
+    title: "Outpatient department",
+    hospitalPhoto: true,
+  },
+  {
+    src: ceremonyPhoto,
+    alt: "Group posing with an award at a ceremony",
+    title: "Hospital ceremony",
+    hospitalPhoto: true,
+  },
+  {
+    src: groupPhoto,
+    alt: "Group posing beside a desk in a decorated room",
+    title: "Group photograph",
+    hospitalPhoto: true,
+  },
+  {
+    src: teamPhoto,
+    alt: "Group selfie with hospital staff",
+    title: "Hospital team",
+    hospitalPhoto: true,
+  },
+  {
+    src: officePhoto,
+    alt: "Man seated at a desk decorated with flowers",
+    title: "Hospital office",
+    hospitalPhoto: true,
+  },
   {
     src: galleryExterior,
     alt: "Exterior of an illustrative community hospital",
@@ -380,13 +418,16 @@ const galleryPhotos = [
 ];
 
 export function GalleryGrid({ preview = false }: { preview?: boolean }) {
-  const photos = preview ? galleryPreview : galleryPhotos;
+  const photos: typeof galleryPhotos = preview ? galleryPreview : galleryPhotos;
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      {photos.map(({ src, alt, title }) => (
+      {photos.map(({ src, alt, title, hospitalPhoto }) => (
         <figure className="gallery-tile aspect-[4/3] sm:aspect-video" key={title}>
           <img src={src} alt={alt} loading="lazy" decoding="async" />
-          <figcaption>{title} · illustrative</figcaption>
+          <figcaption>
+            {title}
+            {!hospitalPhoto && " · illustrative"}
+          </figcaption>
         </figure>
       ))}
     </div>
@@ -397,7 +438,7 @@ export function GalleryPage() {
   return (
     <InnerPage
       title="Gallery"
-      description="Illustrative previews and spaces for verified Care Speciality Hospital photography."
+      description="Photos of Care Speciality Hospital, its facilities, team and events."
     >
       <section className="page-wrap section-space" aria-label="Gallery images">
         <GalleryGrid />
@@ -431,15 +472,6 @@ export function ContactPage() {
       <div className="page-wrap section-space grid gap-6 lg:grid-cols-2">
         <div className="grid gap-4">
           <LocationPanel />
-          <figure>
-            <img
-              src={contactPhoto}
-              alt="A visitor speaking with staff at a reception desk"
-              className="aspect-video w-full rounded-3xl object-cover"
-              loading="lazy"
-            />
-            <figcaption className="figure-note">Illustrative image</figcaption>
-          </figure>
           <div className="surface space-y-4">
             <a className="action-link flex items-center gap-2" href={hospital.phoneLink}>
               <Phone size={18} aria-hidden="true" />

@@ -1,13 +1,10 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
-  ArrowDownRight,
   ArrowRight,
   Baby,
   BedDouble,
   Check,
   Clock3,
-  HeartHandshake,
   HeartPulse,
   MapPin,
   Phone,
@@ -15,9 +12,8 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import heroImage from "@/assets/stock/hero.jpg";
-import homeIntro from "@/assets/stock/home-intro.jpg";
-import homeInset from "@/assets/stock/home-inset.jpg";
+import heroImage from "@/assets/slider-2.png";
+import icuRoom from "@/assets/icu room.png";
 import journeyImage from "@/assets/stock/patient-journey.jpg";
 import appointmentImage from "@/assets/stock/appointment.jpg";
 import { specialityPhotos } from "@/lib/stock-photos";
@@ -31,7 +27,7 @@ import otherWard from "@/assets/stock/facilities-ward.jpg";
 import otherConsultation from "@/assets/stock/facilities-consultation.jpg";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { hospital, specialties, directions } from "@/lib/hospital-data";
+import { hospital, specialties } from "@/lib/hospital-data";
 
 const iconMap = {
   maternity: Baby,
@@ -59,7 +55,7 @@ export function PageIntro({
   description: string;
 }) {
   return (
-    <section className="inner-hero relative overflow-hidden border-b border-border">
+    <section className="relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:py-24">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="mt-5 max-w-4xl text-4xl font-bold leading-tight text-foreground sm:text-5xl lg:text-6xl">
@@ -225,162 +221,52 @@ export function HomePageContent({
   afterJourney: ReactNode;
   afterAppointment: ReactNode;
 }) {
-  const reducedMotion = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
   return (
     <>
-      <section className="relative isolate flex min-h-[540px] overflow-hidden bg-hospital-blue text-primary-foreground sm:min-h-[640px] lg:min-h-[680px]">
-        <img
-          alt="A doctor speaking with a mother and child"
-          className="absolute inset-0 -z-20 size-full object-cover object-[72%_center] sm:object-[60%_center]"
-          fetchPriority="high"
-          src={heroImage}
-        />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 hero-shade" />
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_300px] lg:py-20">
-          <motion.div
-            className="max-w-3xl"
-            initial={false}
-            animate={!mounted || reducedMotion ? false : { opacity: [0.85, 1], y: [12, 0] }}
-            transition={{ duration: 0.55 }}
-          >
-            <p className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/35 bg-primary-foreground/10 px-3 py-2 text-xs font-semibold uppercase tracking-[0.1em] backdrop-blur-sm">
-              <Clock3 aria-hidden="true" className="size-4 shrink-0 text-emerald-200" /> Chakan ·
-              Hospital services available 24 hours
-            </p>
-            <h1 className="mt-7 max-w-3xl text-[2.3rem] font-extrabold leading-[1.06] tracking-[-0.045em] sm:text-6xl xl:text-[4.65rem]">
-              Compassionate care.
-              <br /> Trusted healthcare.
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-primary-foreground/85 sm:text-lg sm:leading-8">
-              Dedicated to caring for families in Chakan with accessible, patient-focused
-              healthcare.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" variant="secondary">
-                <Link to="/appointment">
-                  Make an enquiry <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-primary-foreground/65 bg-transparent text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground"
-              >
-                <a href={hospital.phoneLink}>
-                  <Phone aria-hidden="true" /> Call the hospital
-                </a>
-              </Button>
-            </div>
-          </motion.div>
-          <div className="hidden self-end justify-end lg:flex">
-            <div className="w-[250px] rounded-3xl border border-primary-foreground/35 bg-background/95 p-6 text-foreground shadow-lg">
-              <div className="flex items-center gap-3">
-                <span className="flex size-11 items-center justify-center rounded-full bg-secondary text-primary">
-                  <BedDouble aria-hidden="true" className="size-5" />
-                </span>
-                <div>
-                  <p className="text-2xl font-extrabold">25</p>
-                  <p className="text-xs text-muted-foreground">beds</p>
-                </div>
-              </div>
-              <div className="my-5 h-px bg-border" />
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <span className="size-2 rounded-full bg-primary" /> 24-hour hospital services
-              </p>
-              <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                Serving Chakan, Medankarwadi and nearby communities.
-              </p>
-            </div>
-          </div>
-          <a
-            className="absolute bottom-8 right-5 hidden items-center gap-2 text-xs font-semibold text-primary-foreground/85 xl:flex"
-            href="#services"
-          >
-            Discover our services <ArrowDownRight aria-hidden="true" className="size-4" />
-          </a>
-        </div>
-        <span className="absolute bottom-4 left-5 rounded-full bg-[#151936]/85 px-3 py-1 text-xs text-white sm:left-8">
-          Illustrative image
-        </span>
-        <span aria-hidden="true" className="absolute bottom-0 left-0 h-1 w-1/3 bg-primary" />
-        <span
-          aria-hidden="true"
-          className="absolute bottom-0 left-1/3 h-1 w-1/6 bg-hospital-orange"
-        />
-      </section>
-
-      <section aria-label="Quick links" className="border-b border-border bg-background">
-        <div className="quick-access mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
-          <a
-            className="flex min-h-[75px] items-center gap-2 px-2 py-4 sm:gap-3 sm:px-4 lg:px-6"
-            href={hospital.phoneLink}
-          >
-            <Phone aria-hidden="true" className="size-5 shrink-0 text-primary" />
-            <span>
-              <strong className="block text-sm">Emergency call</strong>
-              <span className="text-xs text-muted-foreground">{hospital.phone}</span>
-            </span>
-          </a>
+      <section aria-labelledby="home-hero-title" className="bg-hospital-blue">
+        <h1 id="home-hero-title" className="sr-only">
+          Care Speciality Hospital
+        </h1>
+        <div className="relative">
+          <img
+            alt="Care Speciality Hospital building in Chakan, Pune"
+            className="block h-auto w-full"
+            fetchPriority="high"
+            src={heroImage}
+          />
           <Link
-            className="flex min-h-[75px] items-center gap-2 px-2 py-4 sm:gap-3 sm:px-4 lg:px-6"
             to="/appointment"
-          >
-            <HeartHandshake aria-hidden="true" className="size-5 shrink-0 text-primary" />
-            <span>
-              <strong className="block text-sm">Book an appointment</strong>
-              <span className="text-xs text-muted-foreground">Send an enquiry</span>
-            </span>
-          </Link>
-          <Link
-            className="flex min-h-[75px] items-center gap-2 px-2 py-4 sm:gap-3 sm:px-4 lg:px-6"
-            to="/specialities"
-          >
-            <HeartPulse aria-hidden="true" className="size-5 shrink-0 text-primary" />
-            <span>
-              <strong className="block text-sm">Explore specialities</strong>
-              <span className="text-xs text-muted-foreground">Find a service</span>
-            </span>
-          </Link>
+            aria-label="Make an enquiry"
+            className="absolute left-[4.8%] top-[81%] hidden h-[8.8%] w-[14.4%] rounded-xl focus-visible:outline-white md:block"
+          />
           <a
-            className="flex min-h-[75px] items-center gap-2 px-2 py-4 sm:gap-3 sm:px-4 lg:px-6"
-            href={directions}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <MapPin aria-hidden="true" className="size-5 shrink-0 text-primary" />
-            <span>
-              <strong className="block text-sm">Get directions</strong>
-              <span className="text-xs text-muted-foreground">Chakan, Pune</span>
-            </span>
-          </a>
+            href={hospital.phoneLink}
+            aria-label="Call the hospital"
+            className="absolute left-[20.9%] top-[81%] hidden h-[8.8%] w-[15.2%] rounded-xl focus-visible:outline-white md:block"
+          />
+        </div>
+        <div className="flex flex-wrap justify-center gap-3 px-4 py-4 md:hidden">
+          <Button asChild variant="secondary">
+            <Link to="/appointment">Make an enquiry</Link>
+          </Button>
+          <Button asChild variant="secondary">
+            <a href={hospital.phoneLink}>Call the hospital</a>
+          </Button>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-20 lg:py-24">
         <div className="relative pb-7 pr-7">
-          <span className="absolute left-3 top-3 z-10 rounded-full bg-white px-3 py-1 text-xs font-semibold">
-            Illustrative image
-          </span>
           <img
-            alt="Medical practitioners having a discussion"
+            alt="ICU room with two beds separated by blue privacy curtains"
             className="aspect-[4/3] w-full rounded-3xl object-cover"
             loading="lazy"
-            src={homeIntro}
+            src={icuRoom}
           />
           <div className="absolute bottom-0 right-0 max-w-[235px] rounded-2xl border border-border bg-background p-4 sm:p-5">
             <p className="text-3xl font-extrabold text-primary">25</p>
             <p className="mt-1 text-sm font-semibold">beds at Care Speciality Hospital</p>
-            <p className="mt-1 text-xs text-muted-foreground">A 25-bed hospital in Chakan.</p>
           </div>
-          <img
-            src={homeInset}
-            alt=""
-            loading="lazy"
-            className="absolute -bottom-1 left-4 hidden h-28 w-36 rounded-2xl border-4 border-white object-cover md:block"
-          />
           <span
             aria-hidden="true"
             className="absolute left-0 top-0 -z-10 size-20 -translate-x-3 -translate-y-3 border-l-2 border-t-2 border-hospital-orange"
@@ -400,9 +286,15 @@ export function HomePageContent({
             For details about services, availability or your visit, speak directly with the hospital
             team.
           </p>
-          <Button asChild className="mt-7" variant="outline">
+          <Button
+            asChild
+            className="group mt-7 h-12 gap-4 rounded-full pl-5 pr-2 font-semibold shadow-md"
+          >
             <Link to="/about">
-              About the hospital <ArrowRight aria-hidden="true" />
+              About the hospital
+              <span className="grid size-8 place-items-center rounded-full bg-white/20 transition-colors group-hover:bg-white/30">
+                <ArrowRight aria-hidden="true" />
+              </span>
             </Link>
           </Button>
         </div>

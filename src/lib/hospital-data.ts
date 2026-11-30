@@ -1,11 +1,14 @@
+const hospitalPhone = "+91 9960060698";
+const hospitalPhoneDigits = hospitalPhone.replace(/\D/g, "");
+
 export const hospital = {
   name: "Care Speciality Hospital",
   location: "Chakan, Medankarwadi, Pune, Maharashtra, India",
   shortLocation: "Chakan, Pune",
   beds: 25,
-  phone: "+91 9960060698",
-  phoneLink: "tel:+919960060698",
-  whatsapp: "https://wa.me/919960060698",
+  phone: hospitalPhone,
+  phoneLink: `tel:+${hospitalPhoneDigits}`,
+  whatsapp: `https://wa.me/${hospitalPhoneDigits}`,
   addressNote: "Exact street address to be confirmed",
 } as const;
 
@@ -95,8 +98,7 @@ export const pages = {
   },
   contact: {
     title: "Contact Care Speciality Hospital | Chakan, Pune",
-    description:
-      "Call or message Care Speciality Hospital at +91 9960060698. Located in Chakan, Medankarwadi, Pune, Maharashtra; exact street address to be confirmed.",
+    description: `Call or message Care Speciality Hospital at ${hospital.phone}. Located in Chakan, Medankarwadi, Pune, Maharashtra; exact street address to be confirmed.`,
   },
   privacy: {
     title: "Privacy Policy | Care Speciality Hospital",

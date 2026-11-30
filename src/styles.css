@@ -420,10 +420,20 @@
 .hero-shade {
   background: linear-gradient(90deg, #151936f5 5%, #22274bdd 40%, #22274b26 82%);
 }
-.inner-hero {
-  background:
-    radial-gradient(ellipse at top right, #cbe9dc, transparent 58%),
-    linear-gradient(110deg, #edf3fc, #f5faf8 62%);
+.inner-page-banner {
+  background-color: #d9f0fa;
+  background-position: center bottom;
+  background-size: cover;
+}
+@media (min-width: 64rem) {
+  .inner-page-banner {
+    min-height: calc(100vw / 3);
+  }
+}
+@media (max-width: 47.99rem) {
+  .inner-page-banner {
+    background-position: 25% bottom;
+  }
 }
 @media (max-width: 47.99rem) {
   .hero-shade {
@@ -433,25 +443,6 @@
   }
 }
 
-.quick-access > a {
-  transition: background-color 0.2s ease;
-}
-.quick-access > a:hover {
-  background: var(--secondary);
-}
-.quick-access > a:nth-child(even) {
-  border-inline-start: 1px solid var(--border);
-}
-@media (max-width: 63.99rem) {
-  .quick-access > a:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--border);
-  }
-}
-@media (min-width: 64rem) {
-  .quick-access > a:nth-child(3) {
-    border-inline-start: 1px solid var(--border);
-  }
-}
 #services {
   scroll-margin-top: 5rem;
 }
