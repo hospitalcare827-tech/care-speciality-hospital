@@ -17,12 +17,6 @@ export function HospitalLogo({ prominent = false }: { prominent?: boolean }) {
         height={prominent ? 72 : 56}
         src="/care-speciality-hospital-logo.png"
       />
-      {!prominent && (
-        <span aria-hidden="true">
-          <strong>Care Speciality</strong>
-          <small>Hospital</small>
-        </span>
-      )}
     </Link>
   );
 }

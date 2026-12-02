@@ -22,12 +22,6 @@ import teamPhoto from "@/assets/image-6.jpg";
 import officePhoto from "@/assets/image-7.jpg";
 import aboutPhoto from "@/assets/stock/about-intro.jpg";
 import patientPhoto from "@/assets/stock/patient-info.jpg";
-import previewHallway from "@/assets/stock/gallery-preview-a.jpg";
-import previewConsultation from "@/assets/stock/gallery-preview-b.jpg";
-import galleryExterior from "@/assets/stock/gallery-exterior.jpg";
-import galleryRoom from "@/assets/stock/gallery-b.jpg";
-import galleryDoctor from "@/assets/stock/gallery-c.jpg";
-import galleryVisit from "@/assets/stock/gallery-d.jpg";
 import { specialityPhotos } from "@/lib/stock-photos";
 
 export function InnerPage({
@@ -355,79 +349,53 @@ export function PatientPage() {
   );
 }
 
-const galleryPreview = [
-  { src: previewHallway, alt: "Hospital beds in a hallway", title: "Hospital hallway" },
-  {
-    src: previewConsultation,
-    alt: "Doctor speaking with an expectant mother",
-    title: "Maternity consultation",
-  },
-];
-
-const galleryPhotos: { src: string; alt: string; title: string; hospitalPhoto?: boolean }[] = [
+const galleryPhotos = [
   {
     src: specialRoomPhoto,
     alt: "Two blue patient beds in the special room",
     title: "Special room",
-    hospitalPhoto: true,
   },
   {
     src: icuPhoto,
     alt: "Hospital beds and medical equipment in the intensive care unit",
     title: "Intensive care unit",
-    hospitalPhoto: true,
   },
   {
     src: opdPhoto,
     alt: "Consultation desks and chairs in the outpatient department",
     title: "Outpatient department",
-    hospitalPhoto: true,
   },
   {
     src: ceremonyPhoto,
     alt: "Group posing with an award at a ceremony",
     title: "Hospital ceremony",
-    hospitalPhoto: true,
   },
   {
     src: groupPhoto,
     alt: "Group posing beside a desk in a decorated room",
     title: "Group photograph",
-    hospitalPhoto: true,
   },
   {
     src: teamPhoto,
     alt: "Group selfie with hospital staff",
     title: "Hospital team",
-    hospitalPhoto: true,
   },
   {
     src: officePhoto,
     alt: "Man seated at a desk decorated with flowers",
     title: "Hospital office",
-    hospitalPhoto: true,
+    imageClassName: "object-[center_35%]",
   },
-  {
-    src: galleryExterior,
-    alt: "Exterior of an illustrative community hospital",
-    title: "Hospital entrance",
-  },
-  { src: galleryRoom, alt: "Hospital bed near a window", title: "Patient room" },
-  { src: galleryDoctor, alt: "Doctor reading paperwork", title: "Care team" },
-  { src: galleryVisit, alt: "Clinician conducting a consultation", title: "Medical visit" },
 ];
 
 export function GalleryGrid({ preview = false }: { preview?: boolean }) {
-  const photos: typeof galleryPhotos = preview ? galleryPreview : galleryPhotos;
+  const photos = preview ? galleryPhotos.slice(0, 3) : galleryPhotos;
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {photos.map(({ src, alt, title, hospitalPhoto }) => (
-        <figure className="gallery-tile aspect-[4/3] sm:aspect-video" key={title}>
-          <img src={src} alt={alt} loading="lazy" decoding="async" />
-          <figcaption>
-            {title}
-            {!hospitalPhoto && " · illustrative"}
-          </figcaption>
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {photos.map(({ src, alt, title, imageClassName }) => (
+        <figure className="gallery-tile aspect-[4/3]" key={title}>
+          <img className={imageClassName} src={src} alt={alt} loading="lazy" decoding="async" />
+          <figcaption>{title}</figcaption>
         </figure>
       ))}
     </div>
