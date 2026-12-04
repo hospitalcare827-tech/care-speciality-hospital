@@ -15,5 +15,5 @@ Run `bun install`, then `bun run dev`. Use `bun run test` to run the route tests
 
 ## Social links and photography
 
-- Set VITE_INSTAGRAM_URL and VITE_FACEBOOK_URL to the hospital's official HTTPS profile URLs. Until then, the buttons open platform-specific searches for the hospital.
+- The floating social buttons use the hospital's Facebook and Instagram links by default. Set VITE_INSTAGRAM_URL or VITE_FACEBOOK_URL to override the corresponding link.
 - The illustrative healthcare images in `src/assets/stock` combine ImageGen scenes set in India with licensed [Pexels](https://www.pexels.com/license/) stock photos. Replace them with approved Care Speciality Hospital photography when it becomes available.

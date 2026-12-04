@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { CalendarDays, Clock3, MapPin, MessageCircle, Phone, UserRound } from "lucide-react";
+import { CalendarDays, Clock3, MapPin, MessageCircle, Phone, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   AppointmentSection,
@@ -11,15 +11,24 @@ import {
   VisitFacts,
 } from "@/components/hospital-sections";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { hospital, specialties, directions } from "@/lib/hospital-data";
-import breadcrumbImage from "@/assets/clinical_breadcrub.png";
-import specialRoomPhoto from "@/assets/image-1.jpg";
-import icuPhoto from "@/assets/image-2.jpg";
-import opdPhoto from "@/assets/image-3.jpg";
-import ceremonyPhoto from "@/assets/image-4.jpg";
-import groupPhoto from "@/assets/image-5.jpg";
-import teamPhoto from "@/assets/image-6.jpg";
-import officePhoto from "@/assets/image-7.jpg";
+import {
+  hospital,
+  specialties,
+  directions,
+  doctorProfiles,
+  hospitalServices,
+} from "@/lib/hospital-data";
+import doctorPortrait from "@/assets/doctor-portrait.webp";
+import hospitalExteriorVideo from "@/assets/hospital_exterior.mp4";
+import hospitalExteriorPoster from "@/assets/hospital-exterior-poster.webp";
+import breadcrumbImage from "@/assets/clinical-banner.webp";
+import specialRoomPhoto from "@/assets/gallery-special-room.webp";
+import icuPhoto from "@/assets/gallery-icu.webp";
+import opdPhoto from "@/assets/gallery-opd.webp";
+import ceremonyPhoto from "@/assets/gallery-ceremony.webp";
+import groupPhoto from "@/assets/gallery-group.webp";
+import teamPhoto from "@/assets/gallery-team.webp";
+import officePhoto from "@/assets/gallery-office.webp";
 import aboutPhoto from "@/assets/stock/about-intro.jpg";
 import patientPhoto from "@/assets/stock/patient-info.jpg";
 import { specialityPhotos } from "@/lib/stock-photos";
@@ -37,7 +46,13 @@ export function InnerPage({
 }) {
   return (
     <>
-      <div className="inner-page-banner" style={{ backgroundImage: `url(${breadcrumbImage})` }}>
+      <div className="inner-page-banner relative isolate">
+        <img
+          src={breadcrumbImage}
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 -z-10 size-full object-cover object-[25%_bottom] md:object-bottom"
+        />
         <nav
           aria-label="Breadcrumb"
           className="page-wrap flex flex-wrap gap-3 py-4 text-sm text-foreground"
@@ -79,9 +94,10 @@ export function AboutPage() {
         <div>
           <h2 className="section-title">Healthcare close to home</h2>
           <p className="mt-4 leading-8 text-muted-foreground">
-            Care Speciality Hospital offers maternity care, general healthcare, trauma care and
-            outpatient services in Chakan. Our approach starts with listening to patients and
-            helping families understand the next step in their visit.
+            {hospital.name} opened in {hospital.established} in Medankarwadi, Chakan. The{" "}
+            {hospital.beds}-bed hospital offers general medicine, paediatrics, surgery,
+            orthopaedics, industrial trauma care and gynaecology, with an ICU and emergency
+            services.
           </p>
           <div className="mt-8">
             <VisitFacts />
@@ -193,9 +209,17 @@ export function FacilitiesPage() {
   return (
     <InnerPage
       title="Facilities & infrastructure"
-      description="Care Speciality Hospital has a 25-bed capacity in Chakan. Contact the team to ask about specific facilities before your visit."
+      description={`Explore the clinical and support services at our ${hospital.beds}-bed hospital in Chakan.`}
     >
       <section className="page-wrap section-space">
+        <h2 className="section-title mb-7">Services and facilities</h2>
+        <ul className="mb-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {hospitalServices.map((service) => (
+            <li className="surface font-semibold" key={service}>
+              {service}
+            </li>
+          ))}
+        </ul>
         <h2 className="section-title mb-7">Hospital spaces</h2>
         <FacilityPlaceholderList full />
       </section>
@@ -203,14 +227,6 @@ export function FacilitiesPage() {
     </InnerPage>
   );
 }
-
-const doctorProfiles = specialties.map((service) => ({
-  slug: service.slug,
-  service: service.name,
-  name: "Doctor name pending",
-  qualifications: "Qualifications pending verification",
-  schedule: "Contact the hospital for current availability",
-}));
 
 export function findDoctor(slug: string) {
   return doctorProfiles.find((doctor) => doctor.slug === slug);
@@ -225,7 +241,7 @@ export function DoctorsPage() {
   return (
     <InnerPage
       title="Our doctors"
-      description="Call the hospital for current doctor availability. Profiles below are placeholders awaiting verified names, qualifications and schedules."
+      description="Meet our physician and contact the hospital for current consultation times."
     >
       <section className="page-wrap section-space">
         <div className="mb-8 grid gap-4 sm:grid-cols-2">
@@ -242,20 +258,24 @@ export function DoctorsPage() {
         </div>
         <p role="status" className="mb-5 text-sm text-muted-foreground">
           {results.length
-            ? `${results.length} placeholder ${results.length === 1 ? "profile" : "profiles"}`
+            ? `${results.length} ${results.length === 1 ? "profile" : "profiles"}`
             : "No matching profiles."}
         </p>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {results.map((doctor) => (
             <article className="surface" key={doctor.slug}>
-              <div className="mb-5 grid aspect-[4/3] place-items-center rounded-xl bg-secondary text-primary">
-                <UserRound aria-hidden="true" className="size-12 stroke-1" />
-              </div>
+              <img
+                className="mb-5 aspect-[4/3] w-full rounded-xl bg-secondary object-contain"
+                src={doctorPortrait}
+                alt={doctor.name}
+                loading="lazy"
+              />
               <p className="text-sm font-semibold text-primary">{doctor.service}</p>
               <h2 className="mt-2 text-lg font-bold">{doctor.name}</h2>
-              <p className="mb-4 mt-2 text-sm text-muted-foreground">{doctor.qualifications}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{doctor.qualifications}</p>
+              <p className="mb-4 mt-2 text-sm text-muted-foreground">{doctor.experience}</p>
               <Link className="action-link" to="/doctors/$doctor" params={{ doctor: doctor.slug }}>
-                View {doctor.service} placeholder
+                View profile
               </Link>
             </article>
           ))}
@@ -269,17 +289,18 @@ export function DoctorsPage() {
 export function DoctorPage({ doctor }: { doctor: NonNullable<ReturnType<typeof findDoctor>> }) {
   return (
     <InnerPage
-      title={`${doctor.service} profile`}
-      description="Doctor profile placeholder awaiting verified information."
+      title={doctor.name}
+      description={`${doctor.service} · ${doctor.experience}`}
       parent="doctors"
     >
       <section className="page-wrap section-space grid gap-8 md:grid-cols-[1fr_2fr]">
-        <div className="grid min-h-60 place-items-center rounded-3xl bg-secondary text-primary">
-          <UserRound aria-hidden="true" className="size-24 stroke-1" />
-          <span className="sr-only">Portrait pending</span>
-        </div>
+        <img
+          className="w-full max-w-sm rounded-3xl bg-secondary object-contain"
+          src={doctorPortrait}
+          alt={doctor.name}
+        />
         <div className="surface">
-          <h2 className="section-title">{doctor.name}</h2>
+          <h2 className="section-title">Qualifications</h2>
           <p className="mt-4 text-muted-foreground">{doctor.qualifications}</p>
           <p className="mt-4 flex gap-2">
             <CalendarDays aria-hidden="true" />
@@ -334,7 +355,7 @@ export function PatientPage() {
           items={[
             [
               "When is the hospital open?",
-              "Hospital services are available 24 hours. Contact the team for service-specific and OPD timings.",
+              "Emergency services are available. Call the hospital for service-specific and OPD timings.",
             ],
             [
               "Can I arrange a visit through WhatsApp?",
@@ -415,16 +436,63 @@ export function GalleryPage() {
   );
 }
 
-export function LocationPanel() {
+function HospitalExteriorVideo() {
+  const player = useRef<HTMLVideoElement>(null);
+  const [hasPlayed, setHasPlayed] = useState(false);
+
+  return (
+    <figure className="relative mt-6 overflow-hidden rounded-xl bg-black">
+      <video
+        ref={player}
+        aria-label="Hospital exterior"
+        className="block aspect-video w-full"
+        controls={hasPlayed}
+        playsInline
+        poster={hospitalExteriorPoster}
+        preload="none"
+        tabIndex={hasPlayed ? 0 : -1}
+        onPlay={() => setHasPlayed(true)}
+      >
+        <source src={hospitalExteriorVideo} type="video/mp4" />
+        <a href={hospitalExteriorVideo}>Open the hospital exterior video</a>
+      </video>
+      {!hasPlayed && (
+        <button
+          type="button"
+          aria-label="Play hospital exterior video"
+          className="group absolute inset-0 flex cursor-pointer items-end justify-between gap-3 bg-gradient-to-t from-black/90 via-black/5 to-transparent p-4 text-left text-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white sm:p-5"
+          onClick={() => {
+            const video = player.current;
+            if (!video) return;
+            void video
+              .play()
+              .then(() => video.focus())
+              .catch(() => setHasPlayed(true));
+          }}
+        >
+          <span>
+            <span className="block text-xs font-semibold">Hospital exterior</span>
+            <span className="block font-bold leading-tight sm:text-xl">{hospital.name}</span>
+          </span>
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-primary shadow-lg transition-transform group-hover:scale-105">
+            <Play aria-hidden="true" className="size-5 fill-current" />
+          </span>
+        </button>
+      )}
+    </figure>
+  );
+}
+
+export function LocationPanel({ showExterior = false }: { showExterior?: boolean }) {
   return (
     <div className="location-panel rounded-3xl border p-7 sm:p-10">
       <MapPin aria-hidden="true" className="mb-5 size-9 text-primary" />
       <h2 className="section-title">Find us in Chakan</h2>
       <p className="mt-3 leading-7 text-muted-foreground">{hospital.location}</p>
-      <p className="figure-note">Exact hospital map pin pending verification.</p>
+      {showExterior && <HospitalExteriorVideo />}
       <Button asChild className="mt-6">
         <a href={directions} target="_blank" rel="noreferrer">
-          Directions to Medankarwadi
+          Get directions
         </a>
       </Button>
     </div>
@@ -439,11 +507,15 @@ export function ContactPage() {
     >
       <div className="page-wrap section-space grid gap-6 lg:grid-cols-2">
         <div className="grid gap-4">
-          <LocationPanel />
+          <LocationPanel showExterior />
           <div className="surface space-y-4">
             <a className="action-link flex items-center gap-2" href={hospital.phoneLink}>
               <Phone size={18} aria-hidden="true" />
               {hospital.phone}
+            </a>
+            <a className="action-link flex items-center gap-2" href={hospital.alternatePhoneLink}>
+              <Phone size={18} aria-hidden="true" />
+              {hospital.alternatePhone}
             </a>
             <a
               className="action-link flex items-center gap-2"
@@ -455,7 +527,7 @@ export function ContactPage() {
               Message on WhatsApp
             </a>
             <p className="flex items-center gap-2">
-              <Clock3 size={18} aria-hidden="true" /> Hospital services available 24 hours
+              <Clock3 size={18} aria-hidden="true" /> Emergency services available
             </p>
           </div>
         </div>

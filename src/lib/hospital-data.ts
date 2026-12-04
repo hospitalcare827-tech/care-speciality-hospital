@@ -1,20 +1,51 @@
 const hospitalPhone = "+91 9960060698";
+const alternatePhone = "+91 8007960759";
+const streetAddress = "Ganeshanand Shikshak Colony, Medankarwadi";
 const hospitalPhoneDigits = hospitalPhone.replace(/\D/g, "");
 
 export const hospital = {
   name: "Care Speciality Hospital",
-  location: "Chakan, Medankarwadi, Pune, Maharashtra, India",
+  streetAddress,
+  location: `${streetAddress}, Chakan, Taluka Khed, District Pune, Maharashtra, India`,
   shortLocation: "Chakan, Pune",
   beds: 25,
+  established: 2018,
   phone: hospitalPhone,
   phoneLink: `tel:+${hospitalPhoneDigits}`,
   whatsapp: `https://wa.me/${hospitalPhoneDigits}`,
-  addressNote: "Exact street address to be confirmed",
+  alternatePhone,
+  alternatePhoneLink: `tel:+${alternatePhone.replace(/\D/g, "")}`,
 } as const;
 
 export const directions =
   "https://www.google.com/maps/dir/?api=1&destination=" +
-  encodeURIComponent("Medankarwadi, Chakan, Pune, Maharashtra");
+  encodeURIComponent(`${hospital.name}, ${hospital.location}`);
+
+export const hospitalServices = [
+  "General Medicine",
+  "Paediatrics",
+  "Surgery",
+  "Orthopaedics",
+  "Industrial Trauma Care",
+  "Intensive Care Unit (ICU)",
+  "Gynaecology",
+  "Physiotherapy",
+  "Pharmacy",
+  "Laboratory",
+  "Emergency Services",
+] as const;
+
+export const doctorProfiles = [
+  {
+    slug: "sachin-s-kshirsagar",
+    name: "Dr Sachin S Kshirsagar",
+    service: "Medicine",
+    qualifications:
+      "MD (General Physician), PGDEMS, DIHM (Ruby Hall Clinic, Pune), Fellow in Internal Medicine",
+    experience: "10 years of experience",
+    schedule: "Contact the hospital for current consultation times",
+  },
+] as const;
 
 export const specialties = [
   {
@@ -36,7 +67,7 @@ export const specialties = [
   {
     slug: "trauma-care",
     name: "Trauma care",
-    short: "Hospital services are available around the clock.",
+    short: "Industrial trauma care and emergency services are available.",
     detail:
       "For urgent concerns, call the hospital directly to speak with the team about available trauma care.",
     icon: "trauma",
@@ -64,7 +95,7 @@ export const pages = {
   about: {
     title: "About Care Speciality Hospital | Chakan, Pune",
     description:
-      "Learn about Care Speciality Hospital in Chakan, Medankarwadi, Pune: a 25-bed hospital offering maternity care, general healthcare, trauma care, OPD and 24-hour services.",
+      "Learn about Care Speciality Hospital in Chakan, Medankarwadi, Pune: a 25-bed multispeciality hospital established in 2018 with emergency services.",
   },
   specialties: {
     title: "Specialities | Care Speciality Hospital, Chakan",
@@ -74,12 +105,12 @@ export const pages = {
   facilities: {
     title: "Facilities | Care Speciality Hospital, Chakan",
     description:
-      "Get in touch with Care Speciality Hospital in Chakan to learn about its facilities. Hospital-specific photos and facility details can be confirmed with the team.",
+      "Explore the ICU, pharmacy, laboratory, physiotherapy and other services at Care Speciality Hospital in Chakan.",
   },
   doctors: {
     title: "Our Doctors | Care Speciality Hospital, Chakan",
     description:
-      "Contact Care Speciality Hospital in Chakan for current doctor availability. Verified doctor profiles will be added when details are confirmed.",
+      "Meet Dr Sachin S Kshirsagar, a physician specialising in Medicine with 10 years of experience.",
   },
   appointment: {
     title: "Appointment Enquiry | Care Speciality Hospital",
@@ -94,11 +125,11 @@ export const pages = {
   gallery: {
     title: "Hospital Gallery | Care Speciality Hospital, Chakan",
     description:
-      "View illustrative imagery and find contact details for Care Speciality Hospital in Chakan. Hospital photographs can be added when provided.",
+      "See photos of Care Speciality Hospital in Chakan, including its facilities, team and events.",
   },
   contact: {
     title: "Contact Care Speciality Hospital | Chakan, Pune",
-    description: `Call or message Care Speciality Hospital at ${hospital.phone}. Located in Chakan, Medankarwadi, Pune, Maharashtra; exact street address to be confirmed.`,
+    description: `Call Care Speciality Hospital at ${hospital.phone} or ${hospital.alternatePhone}. Find us at ${hospital.location}.`,
   },
   privacy: {
     title: "Privacy Policy | Care Speciality Hospital",

@@ -1,13 +1,27 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
  * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ *   npm package before @importing its CSS. The build resolves @import from the filesystem.
  */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -405,17 +419,10 @@
 }
 .inner-page-banner {
   background-color: #d9f0fa;
-  background-position: center bottom;
-  background-size: cover;
 }
 @media (min-width: 64rem) {
   .inner-page-banner {
     min-height: calc(100vw / 3);
-  }
-}
-@media (max-width: 47.99rem) {
-  .inner-page-banner {
-    background-position: 25% bottom;
   }
 }
 @media (max-width: 47.99rem) {
@@ -439,45 +446,5 @@
   .hospital-brand-header img {
     width: 4.5rem;
     height: 4.5rem;
-  }
-}
-
-.hospital-preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  display: grid;
-  place-items: center;
-  background: #f5faf8;
-  pointer-events: none;
-  animation: preloader-exit 160ms ease 1.3s forwards;
-}
-
-.hospital-preloader img {
-  object-fit: contain;
-  animation: preloader-logo 850ms ease-out both;
-}
-
-@keyframes preloader-logo {
-  from {
-    opacity: 0.45;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes preloader-exit {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hospital-preloader {
-    animation-delay: 0.3s;
   }
 }

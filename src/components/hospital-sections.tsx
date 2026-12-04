@@ -12,8 +12,10 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import heroImage from "@/assets/slider-2.png";
-import icuRoom from "@/assets/icu room.png";
+import heroImage from "@/assets/hospital-hero.webp";
+import mobileHeroImage from "@/assets/hospital-hero-mobile.webp";
+import icuRoom from "@/assets/hospital-icu.webp";
+import mobileIcuRoom from "@/assets/hospital-icu-mobile.webp";
 import journeyImage from "@/assets/stock/patient-journey.jpg";
 import appointmentImage from "@/assets/stock/appointment.jpg";
 import { specialityPhotos } from "@/lib/stock-photos";
@@ -133,9 +135,7 @@ export function ContactBand() {
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground/75">
             Here when you need us
           </p>
-          <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
-            Hospital services available 24 hours
-          </h2>
+          <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Emergency services available</h2>
           <p className="mt-2 text-sm text-primary-foreground/80">
             Call the hospital directly for urgent concerns or to ask about services.
           </p>
@@ -233,6 +233,10 @@ export function HomePageContent({
             className="block h-auto w-full"
             fetchPriority="high"
             src={heroImage}
+            srcSet={`${mobileHeroImage} 1008w, ${heroImage} 2012w`}
+            sizes="100vw"
+            width={2012}
+            height={782}
           />
           <Link
             to="/appointment"
@@ -260,11 +264,15 @@ export function HomePageContent({
           <img
             alt="ICU room with two beds separated by blue privacy curtains"
             className="aspect-[4/3] w-full rounded-3xl object-cover"
-            loading="lazy"
+            fetchPriority="high"
             src={icuRoom}
+            srcSet={`${mobileIcuRoom} 640w, ${icuRoom} 1000w`}
+            sizes="(min-width: 1024px) 48vw, 90vw"
+            width={1000}
+            height={750}
           />
           <div className="absolute bottom-0 right-0 max-w-[235px] rounded-2xl border border-border bg-background p-4 sm:p-5">
-            <p className="text-3xl font-extrabold text-primary">25</p>
+            <p className="text-3xl font-extrabold text-primary">{hospital.beds}</p>
             <p className="mt-1 text-sm font-semibold">beds at Care Speciality Hospital</p>
           </div>
           <span
@@ -278,9 +286,9 @@ export function HomePageContent({
             Here for the health of our community.
           </h2>
           <p className="mt-5 text-base leading-7 text-muted-foreground">
-            Care Speciality Hospital is a 25-bed hospital in Chakan, Medankarwadi, Pune. Our team
-            offers maternity care, general healthcare, trauma care and OPD, with hospital services
-            available 24 hours.
+            {hospital.name} is a {hospital.beds}-bed hospital in Medankarwadi, Chakan, established
+            in {hospital.established}. We offer general medicine, paediatrics, surgery,
+            orthopaedics, industrial trauma care and emergency services.
           </p>
           <p className="mt-4 text-base leading-7 text-muted-foreground">
             For details about services, availability or your visit, speak directly with the hospital
@@ -374,7 +382,7 @@ export function HomePageContent({
               <Clock3 aria-hidden="true" className="size-4" />
             </span>
             <div>
-              <strong className="block text-sm">24-hour hospital services</strong>
+              <strong className="block text-sm">Emergency services</strong>
               <span className="mt-1 block text-xs leading-5 text-muted-foreground">
                 Call for urgent concerns and service enquiries.
               </span>
@@ -442,10 +450,10 @@ export function VisitFacts() {
     <div className="grid gap-3 sm:grid-cols-2">
       {(
         [
-          [BedDouble, "Hospital capacity", "25 beds"],
-          [Clock3, "Hospital services", "Available 24 hours"],
+          [BedDouble, "Hospital capacity", `${hospital.beds} beds`],
+          [Clock3, "Emergency services", "Available"],
           [MapPin, "Location", "Chakan, Medankarwadi, Pune"],
-          [Check, "Visit information", "Ask our team directly"],
+          [Check, "Established", hospital.established],
         ] as const
       ).map(([Icon, title, detail]) => (
         <div

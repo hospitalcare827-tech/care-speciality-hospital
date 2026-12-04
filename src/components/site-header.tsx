@@ -1,6 +1,7 @@
 import { Fragment, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, ChevronDown, Clock3, MapPin, Menu, Phone, X } from "lucide-react";
+import hospitalLogo from "@/assets/hospital-logo.webp";
 import { Button } from "@/components/ui/button";
 import { hospital, mainNavigation, specialties } from "@/lib/hospital-data";
 
@@ -11,12 +12,7 @@ export function HospitalLogo({ prominent = false }: { prominent?: boolean }) {
       className={prominent ? "hospital-brand hospital-brand-header" : "hospital-brand"}
       aria-label="Care Speciality Hospital home"
     >
-      <img
-        alt=""
-        width={prominent ? 72 : 56}
-        height={prominent ? 72 : 56}
-        src="/care-speciality-hospital-logo.png"
-      />
+      <img alt="" width={prominent ? 72 : 56} height={prominent ? 72 : 56} src={hospitalLogo} />
     </Link>
   );
 }
@@ -100,7 +96,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-2">
               <Clock3 className="size-4 text-emerald-200" aria-hidden="true" />
-              24-hour hospital services
+              Emergency services available
             </span>
             <a href={hospital.phoneLink} className="flex items-center gap-2">
               <Phone className="size-4 text-emerald-200" aria-hidden="true" />

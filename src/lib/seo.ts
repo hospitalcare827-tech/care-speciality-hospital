@@ -1,4 +1,4 @@
-import { hospital, specialties } from "@/lib/hospital-data";
+import { doctorProfiles, hospital, specialties } from "@/lib/hospital-data";
 
 export const indexablePaths = [
   "/",
@@ -11,6 +11,7 @@ export const indexablePaths = [
   "/gallery",
   "/contact",
   "/privacy",
+  ...doctorProfiles.map(({ slug }) => `/doctors/${slug}`),
   ...specialties.map(({ slug }) => `/specialities/${slug}`),
 ];
 
@@ -51,10 +52,11 @@ export function hospitalSchema() {
     "@type": "Hospital",
     name: hospital.name,
     url: siteOrigin(),
-    telephone: hospital.phone,
+    telephone: [hospital.phone, hospital.alternatePhone],
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Chakan, Medankarwadi, Pune",
+      streetAddress: hospital.streetAddress,
+      addressLocality: "Chakan, Khed, Pune",
       addressRegion: "Maharashtra",
       addressCountry: "IN",
     },

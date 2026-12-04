@@ -69,6 +69,12 @@ export function SiteFooter() {
           </a>
           <a
             className="mt-3 flex items-center gap-2 text-sm hover:text-primary-foreground"
+            href={hospital.alternatePhoneLink}
+          >
+            <Phone aria-hidden="true" className="size-4" /> {hospital.alternatePhone}
+          </a>
+          <a
+            className="mt-3 flex items-center gap-2 text-sm hover:text-primary-foreground"
             href={hospital.whatsapp}
             rel="noreferrer"
             target="_blank"
@@ -124,24 +130,24 @@ export function MobileActionBar() {
 
 function socialLink(platform: "instagram" | "facebook", configured: unknown) {
   const domain = `${platform}.com`;
+  const label = platform === "instagram" ? "Instagram" : "Facebook";
   if (typeof configured === "string" && configured.trim()) {
     try {
       const url = new URL(configured.trim());
       if (url.protocol === "https:" && [domain, `www.${domain}`].includes(url.hostname)) {
-        return { href: url.href, label: platform === "instagram" ? "Instagram" : "Facebook" };
+        return { href: url.href, label };
       }
     } catch {
-      // The profile search is available while a valid official URL is being configured.
+      // Use the hospital's default profile link if the override is invalid.
     }
   }
 
-  const query = `site:${domain} "${hospital.name}" "${hospital.shortLocation.split(",")[0]}"`;
   return {
-    href: `https://www.google.com/search?q=${encodeURIComponent(query)}`,
-    label:
+    href:
       platform === "instagram"
-        ? "Search for the hospital on Instagram"
-        : "Search for the hospital on Facebook",
+        ? "https://www.instagram.com/care_speciality_hosp?gwpx=MW8waHhvbGs3dXByeQ=="
+        : "https://www.facebook.com/share/1EQVLFEWiz/",
+    label,
   };
 }
 

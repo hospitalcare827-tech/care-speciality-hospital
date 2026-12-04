@@ -11,12 +11,11 @@ export const Route = createFileRoute("/doctors/$doctor")({
   },
   head: ({ loaderData: doctor }) => {
     if (!doctor) return {};
-    const head = pageHead(
+    return pageHead(
       `/doctors/${doctor.slug}`,
-      `${doctor.service} doctor profile | ${hospital.name}`,
-      "Placeholder doctor profile. Call the hospital for current availability.",
+      `${doctor.name} | ${hospital.name}`,
+      `${doctor.service} · ${doctor.experience}. ${doctor.qualifications}.`,
     );
-    return { ...head, meta: [...head.meta, { name: "robots", content: "noindex, follow" }] };
   },
   component: DetailPage,
 });

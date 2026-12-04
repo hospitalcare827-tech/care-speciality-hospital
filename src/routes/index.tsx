@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
     ...pageHead(
       "/",
       "Care Speciality Hospital | Chakan, Pune",
-      "A 25-bed hospital in Chakan offering maternity care, general healthcare, trauma care, OPD and 24-hour hospital services.",
+      "A 25-bed multispeciality hospital in Medankarwadi, Chakan, established in 2018, with ICU and emergency services.",
       hero,
     ),
     scripts: [{ type: "application/ld+json", children: JSON.stringify(hospitalSchema()) }],
