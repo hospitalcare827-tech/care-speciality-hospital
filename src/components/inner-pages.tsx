@@ -243,7 +243,6 @@ export function SpecialityPage({ service }: { service: (typeof specialties)[numb
       <section className="page-wrap section-space grid gap-7 lg:grid-cols-2 lg:items-center lg:gap-9">
         <figure>
           <img src={photo.src} alt={photo.alt} className="editorial-image" />
-          <figcaption className="figure-note">Illustrative image</figcaption>
         </figure>
         <div>
           <h2 className="section-title">Planning your visit</h2>
@@ -450,7 +449,6 @@ export function PatientPage() {
             className="mt-6 aspect-video w-full rounded-xl object-cover"
             loading="lazy"
           />
-          <p className="figure-note">Illustrative image</p>
         </section>
         <Faq
           items={[

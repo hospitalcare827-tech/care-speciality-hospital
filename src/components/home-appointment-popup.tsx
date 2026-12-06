@@ -38,9 +38,6 @@ export function HomeAppointmentPopup() {
             className="absolute inset-0 size-full object-cover"
             decoding="async"
           />
-          <figcaption className="absolute bottom-3 left-3 rounded-full bg-[#151936]/85 px-3 py-1 text-xs text-white">
-            Illustrative image
-          </figcaption>
         </figure>
         <div className="min-w-0 space-y-4 px-5 py-5 sm:px-7 sm:py-8">
           <DialogHeader className="pr-8 text-left">

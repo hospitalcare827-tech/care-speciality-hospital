@@ -95,9 +95,6 @@ export function SpecialtyCard({
           }`}
           loading="lazy"
         />
-        <span className="absolute bottom-2 left-2 rounded-full bg-white px-2 py-1 text-xs font-semibold">
-          Illustrative
-        </span>
       </div>
       <div className="flex size-12 items-center justify-center rounded-full bg-secondary text-primary">
         <Icon aria-hidden="true" className="size-6" />
@@ -198,7 +195,6 @@ export function AppointmentSection({
                 className="aspect-video w-full rounded-2xl object-cover"
                 loading="lazy"
               />
-              <figcaption className="figure-note">Illustrative image</figcaption>
             </figure>
           )}
         </div>
@@ -374,9 +370,6 @@ export function HomePageContent({
           </Link>
         </div>
         <div className="relative">
-          <span className="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-xs font-semibold">
-            Illustrative image
-          </span>
           <img
             alt="Receptionist handing an appointment slip to a patient"
             className="aspect-[5/4] w-full rounded-3xl object-cover"
@@ -452,7 +445,6 @@ export function FacilityPlaceholderList({ full = false }: { full?: boolean }) {
             </div>
             <div className="px-5 py-4">
               <h3 className="font-bold">{title}</h3>
-              {!full && <p className="mt-1 text-sm text-muted-foreground">Illustrative image</p>}
             </div>
           </article>
         );
