@@ -86,8 +86,8 @@ export const mainNavigation = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Facilities", to: "/facilities" },
-  { label: "Doctors", to: "/doctors" },
   { label: "Gallery", to: "/gallery" },
+  { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
@@ -107,11 +107,6 @@ export const pages = {
     description:
       "Explore the ICU, pharmacy, laboratory, physiotherapy and other services at Care Speciality Hospital in Chakan.",
   },
-  doctors: {
-    title: "Our Doctors | Care Speciality Hospital, Chakan",
-    description:
-      "Meet Dr Sachin S Kshirsagar, a physician specialising in Medicine with 10 years of experience.",
-  },
   appointment: {
     title: "Appointment Enquiry | Care Speciality Hospital",
     description:
@@ -126,6 +121,11 @@ export const pages = {
     title: "Hospital Gallery | Care Speciality Hospital, Chakan",
     description:
       "See photos of Care Speciality Hospital in Chakan, including its facilities, team and events.",
+  },
+  blog: {
+    title: "Health Tips & Medical Insights | Care Speciality Hospital, Chakan",
+    description:
+      "Read practical guides from Care Speciality Hospital, Chakan, on pregnancy checkups, joint pain and women’s health, including when to seek medical care.",
   },
   contact: {
     title: "Contact Care Speciality Hospital | Chakan, Pune",

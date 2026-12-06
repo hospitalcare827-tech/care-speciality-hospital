@@ -7,7 +7,7 @@ import { hospital, specialties } from "@/lib/hospital-data";
 export function SiteFooter() {
   return (
     <footer className="bg-[#20254e] text-primary-foreground">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.35fr_0.8fr_0.85fr_1.15fr] lg:gap-12 lg:py-16">
+      <div className="page-wrap section-space grid gap-7 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.85fr_1.15fr] lg:gap-10">
         <div>
           <div className="inline-block rounded-xl bg-white px-3 text-foreground">
             <HospitalLogo />
@@ -33,11 +33,6 @@ export function SiteFooter() {
             <li>
               <Link className="hover:text-primary-foreground" to="/facilities">
                 Facilities
-              </Link>
-            </li>
-            <li>
-              <Link className="hover:text-primary-foreground" to="/doctors">
-                Doctors
               </Link>
             </li>
             <li>

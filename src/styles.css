@@ -222,7 +222,7 @@
 }
 
 .section-space {
-  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  padding-block: clamp(2.25rem, 4.5vw, 4rem);
 }
 .section-title {
   font-size: clamp(1.8rem, 4vw, 3rem);
@@ -419,11 +419,6 @@
 }
 .inner-page-banner {
   background-color: #d9f0fa;
-}
-@media (min-width: 64rem) {
-  .inner-page-banner {
-    min-height: calc(100vw / 3);
-  }
 }
 @media (max-width: 47.99rem) {
   .hero-shade {

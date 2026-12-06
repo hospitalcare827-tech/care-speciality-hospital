@@ -62,14 +62,10 @@ export function HomeFacilitiesAndDoctors() {
       <section className="bg-secondary/55">
         <div className="page-wrap section-space grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
-            <Eyebrow>Our doctors</Eyebrow>
             <h2 className="section-title mt-3">Meet our physician</h2>
             <p className="mt-4 max-w-md leading-7 text-muted-foreground">
               Contact the hospital for current consultation times and doctor availability.
             </p>
-            <Button asChild className="mt-6">
-              <Link to="/doctors">Explore doctor profiles</Link>
-            </Button>
           </div>
           <article className="surface grid items-center gap-6 sm:grid-cols-[0.65fr_1fr]">
             <img
@@ -83,11 +79,7 @@ export function HomeFacilitiesAndDoctors() {
               <h3 className="mt-2 text-xl font-bold">{doctor.name}</h3>
               <p className="mt-3 leading-7 text-muted-foreground">{doctor.qualifications}</p>
               <p className="mt-2 text-sm text-muted-foreground">{doctor.experience}</p>
-              <Link
-                className="action-link mt-3 inline-block"
-                to="/doctors/$doctor"
-                params={{ doctor: doctor.slug }}
-              >
+              <Link className="action-link mt-3 inline-block" to="/about" hash="doctor">
                 View profile
               </Link>
             </div>

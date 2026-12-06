@@ -23,10 +23,10 @@ import roomImage from "@/assets/stock/room.jpg";
 import receptionImage from "@/assets/stock/reception.jpg";
 import wardImage from "@/assets/stock/ward.jpg";
 import consultationImage from "@/assets/stock/consultation.jpg";
-import otherRoom from "@/assets/stock/facilities-room.jpg";
-import otherReception from "@/assets/stock/gallery-a.jpg";
-import otherWard from "@/assets/stock/facilities-ward.jpg";
-import otherConsultation from "@/assets/stock/facilities-consultation.jpg";
+import hospitalRoom from "@/assets/WhatsApp Image 2026-12-05 at 8.52.19 PM.jpeg";
+import hospitalReception from "@/assets/WhatsApp Image 2026-12-05 at 8.52.21 PM (1).jpeg";
+import hospitalWard from "@/assets/WhatsApp Image 2026-12-05 at 8.52.21 PM.jpeg";
+import hospitalConsultationRoom from "@/assets/gallery-opd.webp";
 import { Button } from "@/components/ui/button";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { hospital, specialties } from "@/lib/hospital-data";
@@ -58,12 +58,12 @@ export function PageIntro({
 }) {
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8 sm:py-9 lg:py-10">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-5 max-w-4xl text-4xl font-bold leading-tight text-foreground sm:text-5xl lg:text-6xl">
+        <h1 className="mt-3 max-w-4xl text-2xl leading-tight font-bold text-foreground sm:text-3xl lg:text-4xl">
           {title}
         </h1>
-        <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
           {description}
         </p>
       </div>
@@ -90,7 +90,9 @@ export function SpecialtyCard({
         <img
           src={photo.src}
           alt={photo.alt}
-          className="aspect-[16/8] w-full object-cover transition duration-500 group-hover:scale-105"
+          className={`w-full object-cover transition duration-500 group-hover:scale-105 ${
+            compact ? "aspect-[16/10]" : "aspect-[16/8]"
+          }`}
           loading="lazy"
         />
         <span className="absolute bottom-2 left-2 rounded-full bg-white px-2 py-1 text-xs font-semibold">
@@ -130,7 +132,7 @@ export function SpecialtyGrid({ compact = false }: { compact?: boolean }) {
 export function ContactBand() {
   return (
     <section className="bg-hospital-blue text-primary-foreground">
-      <div className="mx-auto grid max-w-7xl gap-7 px-5 py-10 sm:px-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center lg:py-12">
+      <div className="page-wrap grid gap-5 py-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-center lg:py-9">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground/75">
             Here when you need us
@@ -171,7 +173,7 @@ export function AppointmentSection({
   return (
     <section className="bg-secondary/50">
       <div
-        className={`mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:py-20 ${compact ? "lg:grid-cols-[0.8fr_1.2fr]" : "lg:grid-cols-[0.9fr_1.1fr]"}`}
+        className={`page-wrap section-space grid items-start gap-6 lg:gap-8 ${compact ? "lg:grid-cols-[0.8fr_1.2fr]" : "lg:grid-cols-[0.9fr_1.1fr]"}`}
       >
         <div className="lg:py-4">
           <Eyebrow>Appointments & enquiries</Eyebrow>
@@ -259,7 +261,7 @@ export function HomePageContent({
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-20 lg:py-24">
+      <section className="page-wrap section-space grid gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
         <div className="relative pb-7 pr-7">
           <img
             alt="ICU room with two beds separated by blue privacy curtains"
@@ -309,7 +311,7 @@ export function HomePageContent({
       </section>
 
       <section className="bg-secondary/50" id="services">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
+        <div className="page-wrap section-space">
           <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
             <div>
               <Eyebrow>Our services</Eyebrow>
@@ -326,14 +328,14 @@ export function HomePageContent({
               All specialities <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
-          <div className="mt-9">
+          <div className="mt-6">
             <SpecialtyGrid compact />
           </div>
         </div>
       </section>
 
       {afterSpecialities}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-20 lg:py-24">
+      <section className="page-wrap section-space grid gap-7 lg:grid-cols-2 lg:items-center lg:gap-12">
         <div>
           <Eyebrow>A familiar first step</Eyebrow>
           <h2 className="mt-4 max-w-lg text-3xl font-bold leading-tight sm:text-4xl">
@@ -411,10 +413,10 @@ const hospitalSpaces = [
 ];
 
 const facilityPhotos = [
-  { image: otherRoom, alt: "Single patient bed in a hospital room" },
-  { image: otherReception, alt: "Hospital corridor beside patient rooms" },
-  { image: otherWard, alt: "Hospital ward with two patient beds" },
-  { image: otherConsultation, alt: "Consultation room with an examination couch" },
+  { image: hospitalRoom, alt: "Patient bed with a turquoise mattress" },
+  { image: hospitalReception, alt: "Reception desk beneath the hospital logo" },
+  { image: hospitalWard, alt: "Two patient beds beside a privacy curtain" },
+  { image: hospitalConsultationRoom, alt: "Consultation desks and chairs" },
 ];
 
 export function FacilityPlaceholderList({ full = false }: { full?: boolean }) {
@@ -424,19 +426,29 @@ export function FacilityPlaceholderList({ full = false }: { full?: boolean }) {
         const photo = (full && facilityPhotos[index]) || { image, alt };
         return (
           <article
-            className="overflow-hidden rounded-3xl border border-border bg-white"
+            className={
+              full
+                ? "group overflow-hidden border border-border bg-white"
+                : "overflow-hidden rounded-3xl border border-border bg-white"
+            }
             key={title}
           >
-            <img
-              alt={photo.alt}
-              className="aspect-[4/3] w-full object-cover"
-              loading="lazy"
-              decoding="async"
-              src={photo.image}
-            />
+            <div className="overflow-hidden">
+              <img
+                alt={photo.alt}
+                className={
+                  full
+                    ? "aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
+                    : "aspect-[4/3] w-full object-cover"
+                }
+                loading="lazy"
+                decoding="async"
+                src={photo.image}
+              />
+            </div>
             <div className="px-5 py-4">
               <h3 className="font-bold">{title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">Illustrative image</p>
+              {!full && <p className="mt-1 text-sm text-muted-foreground">Illustrative image</p>}
             </div>
           </article>
         );

@@ -1,6 +1,17 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { CalendarDays, Clock3, MapPin, MessageCircle, Phone, Play } from "lucide-react";
+import {
+  Activity,
+  ArrowUpRight,
+  CalendarDays,
+  Clock3,
+  FlaskConical,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Play,
+  Stethoscope,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   AppointmentSection,
@@ -29,7 +40,9 @@ import ceremonyPhoto from "@/assets/gallery-ceremony.webp";
 import groupPhoto from "@/assets/gallery-group.webp";
 import teamPhoto from "@/assets/gallery-team.webp";
 import officePhoto from "@/assets/gallery-office.webp";
-import aboutPhoto from "@/assets/stock/about-intro.jpg";
+import receptionPhoto from "@/assets/WhatsApp Image 2026-12-05 at 8.52.21 PM (1).jpeg";
+import entrancePhoto from "@/assets/WhatsApp Image 2026-12-05 at 8.52.21 PM (4).jpeg";
+import exteriorPhoto from "@/assets/WhatsApp Image 2026-12-05 at 8.52.21 PM (5).jpeg";
 import patientPhoto from "@/assets/stock/patient-info.jpg";
 import { specialityPhotos } from "@/lib/stock-photos";
 
@@ -41,7 +54,7 @@ export function InnerPage({
 }: {
   title: string;
   description: string;
-  parent?: "specialities" | "doctors";
+  parent?: "specialities" | "blog";
   children: ReactNode;
 }) {
   return (
@@ -61,8 +74,8 @@ export function InnerPage({
           <span aria-hidden="true">/</span>
           {parent && (
             <>
-              <Link to={parent === "doctors" ? "/doctors" : "/specialities"}>
-                {parent === "doctors" ? "Doctors" : "Specialities"}
+              <Link to={parent === "blog" ? "/blog" : "/specialities"}>
+                {parent === "blog" ? "Blog" : "Specialities"}
               </Link>
               <span aria-hidden="true">/</span>
             </>
@@ -77,19 +90,21 @@ export function InnerPage({
 }
 
 export function AboutPage() {
+  const [doctor] = doctorProfiles;
+
   return (
     <InnerPage
       title="About the hospital"
       description="A 25-bed multispeciality hospital caring for families in Chakan, Medankarwadi and nearby communities."
     >
-      <section className="page-wrap section-space grid gap-10 lg:grid-cols-2 lg:items-center">
+      <section className="page-wrap section-space grid gap-7 lg:grid-cols-2 lg:items-center lg:gap-9">
         <figure>
           <img
-            src={aboutPhoto}
-            alt="Doctor listening to an older patient"
+            src={opdPhoto}
+            alt="Doctor speaking with a patient across a desk in the outpatient department"
             className="editorial-image"
           />
-          <figcaption className="figure-note">Illustrative image</figcaption>
+          <figcaption className="figure-note">Outpatient consultation</figcaption>
         </figure>
         <div>
           <h2 className="section-title">Healthcare close to home</h2>
@@ -126,6 +141,36 @@ export function AboutPage() {
             </article>
           ))}
         </div>
+      </section>
+      <section
+        id="doctor"
+        aria-labelledby="doctor-heading"
+        className="page-wrap section-space scroll-mt-28"
+      >
+        <h2 id="doctor-heading" className="section-title mb-7">
+          Meet our physician
+        </h2>
+        <article className="surface grid gap-6 sm:grid-cols-[minmax(0,1fr)_2fr] sm:items-center">
+          <img
+            className="w-full max-w-xs rounded-xl bg-secondary object-contain"
+            src={doctorPortrait}
+            alt={doctor.name}
+            loading="lazy"
+          />
+          <div>
+            <p className="text-sm font-semibold text-primary">{doctor.service}</p>
+            <h3 className="mt-2 text-2xl font-bold">{doctor.name}</h3>
+            <p className="mt-3 text-muted-foreground">{doctor.qualifications}</p>
+            <p className="mt-2 text-muted-foreground">{doctor.experience}</p>
+            <p className="mt-4 flex items-start gap-2">
+              <CalendarDays aria-hidden="true" className="size-5 shrink-0" />
+              {doctor.schedule}
+            </p>
+            <Button asChild className="mt-6">
+              <a href={hospital.phoneLink}>Call the hospital</a>
+            </Button>
+          </div>
+        </article>
       </section>
       <ContactBand />
     </InnerPage>
@@ -174,7 +219,7 @@ export function SpecialityPage({ service }: { service: (typeof specialties)[numb
   } as const;
   return (
     <InnerPage title={service.name} description={service.short} parent="specialities">
-      <section className="page-wrap section-space grid gap-10 lg:grid-cols-2 lg:items-center">
+      <section className="page-wrap section-space grid gap-7 lg:grid-cols-2 lg:items-center lg:gap-9">
         <figure>
           <img src={photo.src} alt={photo.alt} className="editorial-image" />
           <figcaption className="figure-note">Illustrative image</figcaption>
@@ -189,7 +234,7 @@ export function SpecialityPage({ service }: { service: (typeof specialties)[numb
           </Button>
         </div>
       </section>
-      <section className="page-wrap pb-16">
+      <section className="page-wrap pb-9 lg:pb-12">
         <Faq
           items={[
             questions[service.icon],
@@ -205,6 +250,42 @@ export function SpecialityPage({ service }: { service: (typeof specialties)[numb
   );
 }
 
+const serviceGroups = [
+  {
+    title: "Emergency & Critical Care",
+    icon: Activity,
+    emergency: true,
+    services: ["Emergency Services", "Intensive Care Unit (ICU)", "Industrial Trauma Care"],
+  },
+  {
+    title: "Clinical Services",
+    icon: Stethoscope,
+    emergency: false,
+    services: ["General Medicine", "Paediatrics", "Surgery", "Orthopaedics", "Gynaecology"],
+  },
+  {
+    title: "Diagnostics & Support",
+    icon: FlaskConical,
+    emergency: false,
+    services: ["Laboratory", "Pharmacy", "Physiotherapy"],
+  },
+] as const satisfies ReadonlyArray<{
+  title: string;
+  icon: typeof Activity;
+  emergency: boolean;
+  services: readonly (typeof hospitalServices)[number][];
+}>;
+
+const serviceLinks: Partial<
+  Record<(typeof hospitalServices)[number], (typeof specialties)[number]["slug"]>
+> = {
+  "General Medicine": "general-healthcare",
+  "Industrial Trauma Care": "trauma-care",
+};
+
+const serviceRowLink =
+  "flex items-center justify-between gap-2 py-3 hover:underline focus-visible:underline";
+
 export function FacilitiesPage() {
   return (
     <InnerPage
@@ -213,104 +294,69 @@ export function FacilitiesPage() {
     >
       <section className="page-wrap section-space">
         <h2 className="section-title mb-7">Services and facilities</h2>
-        <ul className="mb-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {hospitalServices.map((service) => (
-            <li className="surface font-semibold" key={service}>
-              {service}
-            </li>
+        <div className="mb-8 grid gap-4 md:grid-cols-3">
+          {serviceGroups.map(({ title, icon: Icon, emergency, services }) => (
+            <section
+              key={title}
+              className={`flex flex-col rounded-2xl border p-5 lg:p-6 ${
+                emergency
+                  ? "border-slate-900 bg-slate-900 text-white"
+                  : "border-border bg-white last:bg-emerald-50/70"
+              }`}
+            >
+              <Icon
+                aria-hidden="true"
+                className={`mb-4 size-10 ${emergency ? "text-emerald-300" : "text-primary"}`}
+              />
+              <h3 className="mb-3 text-lg font-bold">{title}</h3>
+              <ul className={`divide-y ${emergency ? "divide-white/20" : "divide-border"}`}>
+                {services.map((service) => {
+                  const speciality = serviceLinks[service];
+                  const content = (
+                    <>
+                      {service}
+                      <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+                    </>
+                  );
+                  return (
+                    <li key={service} className="text-sm font-medium">
+                      {speciality ? (
+                        <Link
+                          to="/specialities/$speciality"
+                          params={{ speciality }}
+                          className={serviceRowLink}
+                        >
+                          {content}
+                        </Link>
+                      ) : (
+                        <Link
+                          to="/contact"
+                          aria-label={`${service} — contact the hospital`}
+                          className={serviceRowLink}
+                        >
+                          {content}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+              {emergency && (
+                <div className="mt-auto pt-5">
+                  <Button asChild variant="secondary" className="w-full">
+                    <a href={hospital.phoneLink}>
+                      <Phone aria-hidden="true" /> Call Emergency
+                    </a>
+                  </Button>
+                </div>
+              )}
+            </section>
           ))}
-        </ul>
+        </div>
         <h2 className="section-title mb-7">Hospital spaces</h2>
         <FacilityPlaceholderList full />
       </section>
       <ContactBand />
-    </InnerPage>
-  );
-}
-
-export function findDoctor(slug: string) {
-  return doctorProfiles.find((doctor) => doctor.slug === slug);
-}
-
-export function DoctorsPage() {
-  const [query, setQuery] = useState("");
-  const search = query.trim().toLowerCase();
-  const results = doctorProfiles.filter((doctor) =>
-    `${doctor.name} ${doctor.service} ${doctor.qualifications}`.toLowerCase().includes(search),
-  );
-  return (
-    <InnerPage
-      title="Our doctors"
-      description="Meet our physician and contact the hospital for current consultation times."
-    >
-      <section className="page-wrap section-space">
-        <div className="mb-8 grid gap-4 sm:grid-cols-2">
-          <label className="grid gap-2 font-semibold">
-            Search profiles
-            <input
-              className="field"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search by name or service"
-            />
-          </label>
-        </div>
-        <p role="status" className="mb-5 text-sm text-muted-foreground">
-          {results.length
-            ? `${results.length} ${results.length === 1 ? "profile" : "profiles"}`
-            : "No matching profiles."}
-        </p>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {results.map((doctor) => (
-            <article className="surface" key={doctor.slug}>
-              <img
-                className="mb-5 aspect-[4/3] w-full rounded-xl bg-secondary object-contain"
-                src={doctorPortrait}
-                alt={doctor.name}
-                loading="lazy"
-              />
-              <p className="text-sm font-semibold text-primary">{doctor.service}</p>
-              <h2 className="mt-2 text-lg font-bold">{doctor.name}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{doctor.qualifications}</p>
-              <p className="mb-4 mt-2 text-sm text-muted-foreground">{doctor.experience}</p>
-              <Link className="action-link" to="/doctors/$doctor" params={{ doctor: doctor.slug }}>
-                View profile
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-      <ContactBand />
-    </InnerPage>
-  );
-}
-
-export function DoctorPage({ doctor }: { doctor: NonNullable<ReturnType<typeof findDoctor>> }) {
-  return (
-    <InnerPage
-      title={doctor.name}
-      description={`${doctor.service} · ${doctor.experience}`}
-      parent="doctors"
-    >
-      <section className="page-wrap section-space grid gap-8 md:grid-cols-[1fr_2fr]">
-        <img
-          className="w-full max-w-sm rounded-3xl bg-secondary object-contain"
-          src={doctorPortrait}
-          alt={doctor.name}
-        />
-        <div className="surface">
-          <h2 className="section-title">Qualifications</h2>
-          <p className="mt-4 text-muted-foreground">{doctor.qualifications}</p>
-          <p className="mt-4 flex gap-2">
-            <CalendarDays aria-hidden="true" />
-            {doctor.schedule}
-          </p>
-          <Button asChild className="mt-6">
-            <a href={hospital.phoneLink}>Call the hospital</a>
-          </Button>
-        </div>
-      </section>
     </InnerPage>
   );
 }
@@ -335,7 +381,7 @@ export function PatientPage() {
       title="Patient information"
       description="Prepare for an outpatient visit or ask the hospital team about the care you need."
     >
-      <div className="page-wrap section-space grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+      <div className="page-wrap section-space grid gap-7 lg:grid-cols-[0.85fr_1.15fr] lg:gap-9">
         <section className="surface self-start">
           <h2 className="section-title">Before you visit</h2>
           <ol className="mt-5 list-decimal space-y-3 pl-5 leading-7 text-muted-foreground">
@@ -385,6 +431,16 @@ const galleryPhotos = [
     src: opdPhoto,
     alt: "Consultation desks and chairs in the outpatient department",
     title: "Outpatient department",
+  },
+  {
+    src: receptionPhoto,
+    alt: "Reception desk beneath the hospital logo",
+    title: "Reception",
+  },
+  {
+    src: exteriorPhoto,
+    alt: "Care Speciality Hospital building lit up at night",
+    title: "Hospital exterior",
   },
   {
     src: ceremonyPhoto,
@@ -489,7 +545,23 @@ export function LocationPanel({ showExterior = false }: { showExterior?: boolean
       <MapPin aria-hidden="true" className="mb-5 size-9 text-primary" />
       <h2 className="section-title">Find us in Chakan</h2>
       <p className="mt-3 leading-7 text-muted-foreground">{hospital.location}</p>
-      {showExterior && <HospitalExteriorVideo />}
+      {showExterior && (
+        <>
+          <figure className="mt-5">
+            <img
+              className="w-full rounded-2xl"
+              src={entrancePhoto}
+              alt="Care Speciality Hospital entrance with illuminated signage"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className="mt-2 text-sm text-muted-foreground">
+              Hospital entrance
+            </figcaption>
+          </figure>
+          <HospitalExteriorVideo />
+        </>
+      )}
       <Button asChild className="mt-6">
         <a href={directions} target="_blank" rel="noreferrer">
           Get directions
@@ -505,9 +577,12 @@ export function ContactPage() {
       title="Contact us"
       description="Speak directly with the hospital team about appointments, services or visiting."
     >
-      <div className="page-wrap section-space grid gap-6 lg:grid-cols-2">
+      <div className="page-wrap section-space grid items-start gap-6 lg:grid-cols-2">
+        <LocationPanel showExterior />
         <div className="grid gap-4">
-          <LocationPanel showExterior />
+          <div className="surface">
+            <EnquiryForm heading="Contact enquiry" kind="general" />
+          </div>
           <div className="surface space-y-4">
             <a className="action-link flex items-center gap-2" href={hospital.phoneLink}>
               <Phone size={18} aria-hidden="true" />
@@ -530,9 +605,6 @@ export function ContactPage() {
               <Clock3 size={18} aria-hidden="true" /> Emergency services available
             </p>
           </div>
-        </div>
-        <div className="surface self-start">
-          <EnquiryForm heading="Contact enquiry" kind="general" />
         </div>
       </div>
     </InnerPage>
@@ -559,7 +631,7 @@ export function PrivacyPage() {
       title="Privacy policy"
       description="How the Care Speciality Hospital website handles information you enter in its enquiry forms."
     >
-      <section className="page-wrap section-space space-y-9">
+      <section className="page-wrap section-space space-y-7">
         {[
           [
             "Website enquiries",

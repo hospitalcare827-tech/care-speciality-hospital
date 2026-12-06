@@ -1,18 +1,19 @@
-import { doctorProfiles, hospital, specialties } from "@/lib/hospital-data";
+import { hospital, specialties } from "@/lib/hospital-data";
+import { blogPosts, type BlogPost } from "@/lib/blog-data";
 
 export const indexablePaths = [
   "/",
   "/about",
   "/specialities",
   "/facilities",
-  "/doctors",
   "/appointment",
   "/patient-information",
   "/gallery",
+  "/blog",
   "/contact",
   "/privacy",
-  ...doctorProfiles.map(({ slug }) => `/doctors/${slug}`),
   ...specialties.map(({ slug }) => `/specialities/${slug}`),
+  ...blogPosts.map(({ slug }) => `/blog/${slug}`),
 ];
 
 export function siteOrigin() {
@@ -60,5 +61,54 @@ export function hospitalSchema() {
       addressRegion: "Maharashtra",
       addressCountry: "IN",
     },
+  };
+}
+
+export function blogPostHead(post: BlogPost) {
+  const path = `/blog/${post.slug}`;
+  const head = pageHead(path, post.seoTitle, post.description, post.image.src);
+  const origin = siteOrigin();
+  const absolute = (pathname: string) => (origin ? new URL(pathname, origin).href : undefined);
+  const url = absolute(path);
+  const article = {
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.published,
+    articleSection: post.category,
+    inLanguage: "en-IN",
+    image: absolute(post.image.src),
+    mainEntityOfPage: url,
+    author: { "@type": "Organization", name: hospital.name, url: absolute("/about") },
+    publisher: { "@type": "Organization", name: hospital.name, url: absolute("/") },
+  };
+  const breadcrumbs = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absolute("/") },
+      { "@type": "ListItem", position: 2, name: "Blog", item: absolute("/blog") },
+      { "@type": "ListItem", position: 3, name: post.title, item: url },
+    ],
+  };
+
+  return {
+    ...head,
+    meta: [
+      ...head.meta.map((meta) =>
+        "property" in meta && meta.property === "og:type" ? { ...meta, content: "article" } : meta,
+      ),
+      { property: "article:published_time", content: post.published },
+      { property: "article:section", content: post.category },
+      ...(origin ? [{ property: "og:image:alt", content: post.image.alt }] : []),
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": origin ? [article, breadcrumbs] : [article],
+        }).replace(/</g, "\\u003c"),
+      },
+    ],
   };
 }

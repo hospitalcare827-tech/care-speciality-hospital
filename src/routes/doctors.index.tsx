@@ -1,9 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { DoctorsPage } from "@/components/inner-pages";
-import { pages } from "@/lib/hospital-data";
-import { pageHead } from "@/lib/seo";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/doctors/")({
-  head: () => pageHead("/doctors", pages.doctors.title, pages.doctors.description),
-  component: DoctorsPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/about", hash: "doctor", statusCode: 301 });
+  },
 });
