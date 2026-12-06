@@ -230,16 +230,19 @@ export function HomePageContent({
           Care Speciality Hospital in Chakan, Pune
         </h1>
         <div className="relative">
-          <img
-            alt="Care Speciality Hospital building in Chakan, Pune"
-            className="block h-auto w-full"
-            fetchPriority="high"
-            src={heroImage}
-            srcSet={`${mobileHeroImage} 1008w, ${heroImage} 2012w`}
-            sizes="100vw"
-            width={2012}
-            height={782}
-          />
+          <picture>
+            <source media="(max-width: 767px)" srcSet={mobileHeroImage} />
+            <img
+              alt="Care Speciality Hospital building in Chakan, Pune"
+              className="block h-auto w-full"
+              fetchPriority="high"
+              src={heroImage}
+              srcSet={`${mobileHeroImage} 1008w, ${heroImage} 2012w`}
+              sizes="100vw"
+              width={2012}
+              height={782}
+            />
+          </picture>
           <Link
             to="/appointment"
             aria-label="Make an enquiry"
