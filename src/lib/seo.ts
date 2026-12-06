@@ -2,7 +2,7 @@ import { hospital } from "@/lib/hospital-data";
 import type { BlogPost } from "@/lib/blog-data";
 import hospitalExterior from "@/assets/hospital-exterior-poster.webp";
 
-const publishedSiteOrigin = "https://care-speciality-hospital.vercel.app";
+const publishedSiteOrigin = "https://www.carespecialityhospital.co.in";
 const hospitalShareImage = {
   src: hospitalExterior,
   alt: "Exterior of Care Speciality Hospital in Chakan",
