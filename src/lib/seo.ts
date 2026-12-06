@@ -1,23 +1,15 @@
-import { hospital, specialties } from "@/lib/hospital-data";
-import { blogPosts, type BlogPost } from "@/lib/blog-data";
+import { hospital } from "@/lib/hospital-data";
+import type { BlogPost } from "@/lib/blog-data";
+import hospitalExterior from "@/assets/hospital-exterior-poster.webp";
 
-export const indexablePaths = [
-  "/",
-  "/about",
-  "/specialities",
-  "/facilities",
-  "/appointment",
-  "/patient-information",
-  "/gallery",
-  "/blog",
-  "/contact",
-  "/privacy",
-  ...specialties.map(({ slug }) => `/specialities/${slug}`),
-  ...blogPosts.map(({ slug }) => `/blog/${slug}`),
-];
+const publishedSiteOrigin = "https://care-speciality-hospital.vercel.app";
+const hospitalShareImage = {
+  src: hospitalExterior,
+  alt: "Exterior of Care Speciality Hospital in Chakan",
+};
 
 export function siteOrigin() {
-  const base = import.meta.env["VITE_PUBLIC_SITE_URL"]?.trim();
+  const base = import.meta.env["VITE_PUBLIC_SITE_URL"]?.trim() || publishedSiteOrigin;
   try {
     const url = new URL(base);
     if (url.protocol === "https:" && (base === url.origin || base === url.origin + "/"))
@@ -28,9 +20,15 @@ export function siteOrigin() {
   return undefined;
 }
 
-export function pageHead(path: string, title: string, description: string, image?: string) {
+export function pageHead(
+  path: string,
+  title: string,
+  description: string,
+  image = hospitalShareImage,
+) {
   const origin = siteOrigin();
   const canonical = origin ? origin + path : undefined;
+  const imageUrl = origin ? new URL(image.src, origin).href : undefined;
   return {
     meta: [
       { title },
@@ -39,25 +37,42 @@ export function pageHead(path: string, title: string, description: string, image
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: hospital.name },
-      { name: "twitter:card", content: image && origin ? "summary_large_image" : "summary" },
+      { name: "twitter:card", content: imageUrl ? "summary_large_image" : "summary" },
       ...(canonical ? [{ property: "og:url", content: canonical }] : []),
-      ...(image && origin ? [{ property: "og:image", content: new URL(image, origin).href }] : []),
+      ...(imageUrl
+        ? [
+            { property: "og:image", content: imageUrl },
+            { property: "og:image:alt", content: image.alt },
+            { name: "twitter:image", content: imageUrl },
+            { name: "twitter:image:alt", content: image.alt },
+          ]
+        : []),
     ],
     links: canonical ? [{ rel: "canonical", href: canonical }] : [],
   };
 }
 
 export function hospitalSchema() {
+  const origin = siteOrigin();
   return {
     "@context": "https://schema.org",
     "@type": "Hospital",
+    "@id": origin ? `${origin}/#hospital` : undefined,
     name: hospital.name,
-    url: siteOrigin(),
-    telephone: [hospital.phone, hospital.alternatePhone],
+    url: origin ? `${origin}/` : undefined,
+    image: origin ? new URL(hospitalExterior, origin).href : undefined,
+    logo: origin ? `${origin}/care-speciality-hospital-logo.png` : undefined,
+    telephone: hospital.phoneLink.slice("tel:".length),
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: hospital.alternatePhoneLink.slice("tel:".length),
+      contactType: "patient enquiries",
+    },
+    areaServed: { "@type": "City", name: "Chakan" },
     address: {
       "@type": "PostalAddress",
       streetAddress: hospital.streetAddress,
-      addressLocality: "Chakan, Khed, Pune",
+      addressLocality: "Chakan",
       addressRegion: "Maharashtra",
       addressCountry: "IN",
     },
@@ -66,7 +81,7 @@ export function hospitalSchema() {
 
 export function blogPostHead(post: BlogPost) {
   const path = `/blog/${post.slug}`;
-  const head = pageHead(path, post.seoTitle, post.description, post.image.src);
+  const head = pageHead(path, post.seoTitle, post.description, post.image);
   const origin = siteOrigin();
   const absolute = (pathname: string) => (origin ? new URL(pathname, origin).href : undefined);
   const url = absolute(path);
@@ -99,7 +114,6 @@ export function blogPostHead(post: BlogPost) {
       ),
       { property: "article:published_time", content: post.published },
       { property: "article:section", content: post.category },
-      ...(origin ? [{ property: "og:image:alt", content: post.image.alt }] : []),
     ],
     scripts: [
       {

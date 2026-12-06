@@ -16,10 +16,11 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FacilitiesRouteImport } from './routes/facilities'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PatientInformationRouteImport } from './routes/patient-information'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as DoctorsIndexRouteImport } from './routes/doctors.index'
@@ -62,6 +63,11 @@ const GalleryRoute = GalleryRouteImport.update({
   path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PatientInformationRoute = PatientInformationRouteImport.update({
   id: '/patient-information',
   path: '/patient-information',
@@ -77,9 +83,9 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+const SitemapRoute = SitemapRouteImport.update({
+  id: '/sitemap',
+  path: '/sitemap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -121,10 +127,11 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/facilities': typeof FacilitiesRoute
   '/gallery': typeof GalleryRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/patient-information': typeof PatientInformationRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sitemap': typeof SitemapRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/doctors/$doctor': typeof DoctorsDoctorRoute
   '/specialities/$speciality': typeof SpecialitiesSpecialityRoute
@@ -139,10 +146,11 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/facilities': typeof FacilitiesRoute
   '/gallery': typeof GalleryRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/patient-information': typeof PatientInformationRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sitemap': typeof SitemapRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/doctors/$doctor': typeof DoctorsDoctorRoute
   '/specialities/$speciality': typeof SpecialitiesSpecialityRoute
@@ -159,10 +167,11 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/facilities': typeof FacilitiesRoute
   '/gallery': typeof GalleryRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/patient-information': typeof PatientInformationRoute
   '/privacy': typeof PrivacyRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sitemap': typeof SitemapRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/doctors/$doctor': typeof DoctorsDoctorRoute
   '/specialities/$speciality': typeof SpecialitiesSpecialityRoute
@@ -180,10 +189,11 @@ export interface FileRouteTypes {
     | '/contact'
     | '/facilities'
     | '/gallery'
+    | '/llms.txt'
     | '/patient-information'
     | '/privacy'
     | '/robots.txt'
-    | '/sitemap.xml'
+    | '/sitemap'
     | '/blog/$slug'
     | '/doctors/$doctor'
     | '/specialities/$speciality'
@@ -198,10 +208,11 @@ export interface FileRouteTypes {
     | '/contact'
     | '/facilities'
     | '/gallery'
+    | '/llms.txt'
     | '/patient-information'
     | '/privacy'
     | '/robots.txt'
-    | '/sitemap.xml'
+    | '/sitemap'
     | '/blog/$slug'
     | '/doctors/$doctor'
     | '/specialities/$speciality'
@@ -217,10 +228,11 @@ export interface FileRouteTypes {
     | '/contact'
     | '/facilities'
     | '/gallery'
+    | '/llms.txt'
     | '/patient-information'
     | '/privacy'
     | '/robots.txt'
-    | '/sitemap.xml'
+    | '/sitemap'
     | '/blog/$slug'
     | '/doctors/$doctor'
     | '/specialities/$speciality'
@@ -237,10 +249,11 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FacilitiesRoute: typeof FacilitiesRoute
   GalleryRoute: typeof GalleryRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   PatientInformationRoute: typeof PatientInformationRoute
   PrivacyRoute: typeof PrivacyRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SitemapRoute: typeof SitemapRoute
   DoctorsDoctorRoute: typeof DoctorsDoctorRoute
   SpecialitiesSpecialityRoute: typeof SpecialitiesSpecialityRoute
   DoctorsIndexRoute: typeof DoctorsIndexRoute
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/patient-information': {
       id: '/patient-information'
       path: '/patient-information'
@@ -319,11 +339,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
+    '/sitemap': {
+      id: '/sitemap'
+      path: '/sitemap'
+      fullPath: '/sitemap'
+      preLoaderRoute: typeof SitemapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -391,10 +411,11 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FacilitiesRoute: FacilitiesRoute,
   GalleryRoute: GalleryRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   PatientInformationRoute: PatientInformationRoute,
   PrivacyRoute: PrivacyRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SitemapRoute: SitemapRoute,
   DoctorsDoctorRoute: DoctorsDoctorRoute,
   SpecialitiesSpecialityRoute: SpecialitiesSpecialityRoute,
   DoctorsIndexRoute: DoctorsIndexRoute,

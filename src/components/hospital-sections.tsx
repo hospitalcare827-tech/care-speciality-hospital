@@ -227,7 +227,7 @@ export function HomePageContent({
     <>
       <section aria-labelledby="home-hero-title" className="bg-hospital-blue">
         <h1 id="home-hero-title" className="sr-only">
-          Care Speciality Hospital
+          Care Speciality Hospital in Chakan, Pune
         </h1>
         <div className="relative">
           <img
@@ -285,7 +285,7 @@ export function HomePageContent({
         <div>
           <Eyebrow>Care close to home</Eyebrow>
           <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">
-            Here for the health of our community.
+            Multispeciality care in Medankarwadi, Chakan
           </h2>
           <p className="mt-5 text-base leading-7 text-muted-foreground">
             {hospital.name} is a {hospital.beds}-bed hospital in Medankarwadi, Chakan, established

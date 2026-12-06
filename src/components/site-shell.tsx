@@ -87,9 +87,14 @@ export function SiteFooter() {
       <div className="border-t border-primary-foreground/20">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 text-xs text-primary-foreground/80 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© {new Date().getFullYear()} Care Speciality Hospital</p>
-          <Link className="hover:text-primary-foreground" to="/privacy">
-            Privacy policy
-          </Link>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link className="hover:text-primary-foreground" to="/sitemap">
+              Sitemap
+            </Link>
+            <Link className="hover:text-primary-foreground" to="/privacy">
+              Privacy policy
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

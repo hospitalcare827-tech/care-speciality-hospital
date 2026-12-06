@@ -66,7 +66,11 @@ export function HomeAppointmentPopup() {
         </figure>
         <div className="min-w-0 space-y-4 px-5 py-5 sm:px-7 sm:py-8">
           <DialogHeader className="pr-8 text-left">
-            <DialogTitle ref={heading} tabIndex={-1} className="text-2xl">
+            <DialogTitle
+              ref={heading}
+              tabIndex={-1}
+              className="w-fit rounded-sm text-2xl focus:outline-2 focus:outline-offset-4 focus:outline-ring"
+            >
               Book an appointment
             </DialogTitle>
             <DialogDescription>

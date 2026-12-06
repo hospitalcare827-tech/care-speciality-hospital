@@ -53,7 +53,8 @@ export const specialties = [
     name: "Maternity care",
     short: "Thoughtful care for mothers and families.",
     detail:
-      "Speak with our team about maternity care and the services currently available at Care Speciality Hospital.",
+      "If you are looking for maternity care in Chakan, call Care Speciality Hospital to ask about pregnancy checkups, antenatal consultations and current availability.",
+    searchTitle: "Maternity Care in Chakan",
     icon: "maternity",
   },
   {
@@ -61,7 +62,8 @@ export const specialties = [
     name: "General healthcare",
     short: "Accessible healthcare for your everyday needs.",
     detail:
-      "Contact the hospital to ask about general healthcare and the right next step for your visit.",
+      "Ask Care Speciality Hospital in Chakan about general medicine consultations for a new health concern or a follow-up visit.",
+    searchTitle: "General Medicine in Chakan",
     icon: "health",
   },
   {
@@ -69,7 +71,8 @@ export const specialties = [
     name: "Trauma care",
     short: "Industrial trauma care and emergency services are available.",
     detail:
-      "For urgent concerns, call the hospital directly to speak with the team about available trauma care.",
+      "Care Speciality Hospital in Medankarwadi, Chakan provides industrial trauma care and emergency services. Call the hospital directly for urgent concerns.",
+    searchTitle: "Industrial Trauma Care in Chakan",
     icon: "trauma",
   },
   {
@@ -77,7 +80,8 @@ export const specialties = [
     name: "OPD",
     short: "Reach out to enquire about an outpatient visit.",
     detail:
-      "Contact the hospital to enquire about outpatient department (OPD) visits and availability.",
+      "Find out about outpatient consultations at Care Speciality Hospital in Chakan. Call to check OPD timings and current doctor availability before your visit.",
+    searchTitle: "OPD Consultations in Chakan",
     icon: "opd",
   },
 ] as const;
@@ -103,17 +107,17 @@ export const pages = {
       "Explore maternity care, general healthcare, trauma care and OPD at Care Speciality Hospital in Chakan, Pune. Contact the hospital for service details.",
   },
   facilities: {
-    title: "Facilities | Care Speciality Hospital, Chakan",
+    title: "ICU, Emergency Services & Facilities in Chakan | Care Speciality Hospital",
     description:
-      "Explore the ICU, pharmacy, laboratory, physiotherapy and other services at Care Speciality Hospital in Chakan.",
+      "Explore the ICU, emergency services, patient wards, pharmacy, laboratory and physiotherapy at Care Speciality Hospital in Medankarwadi, Chakan.",
   },
   appointment: {
-    title: "Appointment Enquiry | Care Speciality Hospital",
+    title: "Appointment Enquiry in Chakan | Care Speciality Hospital",
     description:
-      "Send an appointment enquiry to Care Speciality Hospital in Chakan via WhatsApp. Your message is an enquiry, not a confirmed appointment.",
+      "Send an appointment enquiry to Care Speciality Hospital in Chakan, Pune via WhatsApp. The hospital team will confirm consultation availability.",
   },
   patientInfo: {
-    title: "Patient Information | Care Speciality Hospital",
+    title: "Plan Your Hospital Visit in Chakan | Care Speciality Hospital",
     description:
       "Contact Care Speciality Hospital in Chakan for visit information, OPD availability and patient support. Call for urgent concerns.",
   },
@@ -128,7 +132,7 @@ export const pages = {
       "Read practical guides from Care Speciality Hospital, Chakan, on pregnancy checkups, joint pain and women’s health, including when to seek medical care.",
   },
   contact: {
-    title: "Contact Care Speciality Hospital | Chakan, Pune",
+    title: "Contact & Directions | Care Speciality Hospital, Medankarwadi, Chakan",
     description: `Call Care Speciality Hospital at ${hospital.phone} or ${hospital.alternatePhone}. Find us at ${hospital.location}.`,
   },
   privacy: {

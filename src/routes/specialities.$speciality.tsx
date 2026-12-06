@@ -13,7 +13,7 @@ export const Route = createFileRoute("/specialities/$speciality")({
     loaderData
       ? pageHead(
           `/specialities/${loaderData.slug}`,
-          `${loaderData.name} | ${hospital.name}`,
+          `${loaderData.searchTitle} | ${hospital.name}`,
           loaderData.detail,
         )
       : {},
