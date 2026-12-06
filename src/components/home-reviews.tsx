@@ -48,31 +48,52 @@ export function HomeReviews() {
 
   useEffect(() => {
     const container = viewport.current;
-    if (!container || paused) return;
+    const first = firstReview.current;
+    const repeated = repeatedReview.current;
+    if (!container || !first || !repeated || paused) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let lastTime = 0;
     let position = container.scrollLeft;
+    let loopWidth = repeated.offsetLeft - first.offsetLeft;
+    let visible = false;
 
     function advance(time: number) {
-      if (container && firstReview.current && repeatedReview.current && !reducedMotion.matches) {
-        const loopWidth = repeatedReview.current.offsetLeft - firstReview.current.offsetLeft;
-        if (loopWidth > 0) {
-          const current = container.scrollLeft;
-          if (Math.abs(current - position) > 1) position = current;
-          const elapsed = lastTime ? Math.min(time - lastTime, 32) : 0;
-          position = (position + elapsed * 0.035) % loopWidth;
-          container.scrollLeft = position;
-        }
+      if (container && loopWidth > 0) {
+        const current = container.scrollLeft;
+        if (Math.abs(current - position) > 1) position = current;
+        const elapsed = lastTime ? Math.min(time - lastTime, 32) : 0;
+        position = (position + elapsed * 0.035) % loopWidth;
+        container.scrollLeft = position;
       }
 
       lastTime = time;
       frame = window.requestAnimationFrame(advance);
     }
 
-    frame = window.requestAnimationFrame(advance);
-    return () => window.cancelAnimationFrame(frame);
+    function updateAnimation() {
+      window.cancelAnimationFrame(frame);
+      lastTime = 0;
+      if (visible && !reducedMotion.matches) frame = window.requestAnimationFrame(advance);
+    }
+
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = Boolean(entry?.isIntersecting);
+      updateAnimation();
+    });
+    const resize = new ResizeObserver(() => {
+      loopWidth = repeated.offsetLeft - first.offsetLeft;
+    });
+    intersection.observe(container);
+    resize.observe(container);
+    reducedMotion.addEventListener("change", updateAnimation);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      intersection.disconnect();
+      resize.disconnect();
+      reducedMotion.removeEventListener("change", updateAnimation);
+    };
   }, [paused]);
 
   function moveReview(direction: -1 | 1) {

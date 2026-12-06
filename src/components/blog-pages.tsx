@@ -12,13 +12,19 @@ const dateFormatter = new Intl.DateTimeFormat("en-IN", {
   timeZone: "UTC",
 });
 
-function BlogMeta({ post }: { post: BlogPost }) {
+function BlogMeta({ post, showUpdated = false }: { post: BlogPost; showUpdated?: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
       <span className="rounded-full bg-secondary px-3 py-1 font-semibold text-primary">
         {post.category}
       </span>
       <time dateTime={post.published}>{dateFormatter.format(new Date(post.published))}</time>
+      {showUpdated && (
+        <span>
+          Updated{" "}
+          <time dateTime={post.updated}>{dateFormatter.format(new Date(post.updated))}</time>
+        </span>
+      )}
     </div>
   );
 }
@@ -79,7 +85,7 @@ export function BlogDetailPage({ post }: { post: BlogPost }) {
     <InnerPage title={post.title} description={post.description} parent="blog">
       <article className="page-wrap section-space">
         <header className="mx-auto max-w-4xl">
-          <BlogMeta post={post} />
+          <BlogMeta post={post} showUpdated />
           <img
             src={post.image.src}
             alt={post.image.alt}
@@ -141,7 +147,9 @@ export function BlogDetailPage({ post }: { post: BlogPost }) {
             <h2 className="text-xl font-bold">Speak with the hospital team</h2>
             <div className="mt-4 flex flex-wrap gap-3">
               <Button asChild>
-                <Link to="/appointment">Book an Appointment</Link>
+                <Link to="/appointment" search={{ service: post.relatedInfo.service }}>
+                  Book an Appointment
+                </Link>
               </Button>
               <Button asChild variant="outline">
                 <Link to="/contact">Contact Us</Link>

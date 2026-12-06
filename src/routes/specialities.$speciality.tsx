@@ -15,6 +15,7 @@ export const Route = createFileRoute("/specialities/$speciality")({
           `/specialities/${loaderData.slug}`,
           `${loaderData.searchTitle} | ${hospital.name}`,
           loaderData.detail,
+          { name: loaderData.name, speciality: loaderData },
         )
       : {},
   component: DetailPage,

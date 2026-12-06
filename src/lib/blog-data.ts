@@ -14,6 +14,7 @@ export type BlogPost = {
   description: string;
   category: string;
   published: string;
+  updated: string;
   image: { src: string; alt: string };
   intro: string;
   sections: readonly BlogSection[];
@@ -35,6 +36,7 @@ export const blogPosts: readonly BlogPost[] = [
       "Plan pregnancy checkups in Chakan with a guide to antenatal visits, common tests and scans, nutrition, and warning signs that need prompt care.",
     category: "Pregnancy care",
     published: "2026-12-05",
+    updated: "2026-12-06",
     image: specialityPhotos.maternity.detail,
     intro:
       "If you are arranging pregnancy care in Chakan, start by booking a pregnancy checkup soon after a positive test. Antenatal care is the care you receive throughout pregnancy. Regular visits give you time to discuss symptoms, understand upcoming tests and make a plan for when you need help. A qualified gynecologist or maternity care professional can adapt the schedule to your health, pregnancy history and any findings along the way.",
@@ -56,6 +58,7 @@ export const blogPosts: readonly BlogPost[] = [
         bullets: [
           "Which tests should I arrange before my next visit?",
           "Who will review the results with me, and when?",
+          "How can I share reports if I had a scan or blood test at another clinic?",
           "Where should I go if I need urgent assessment?",
         ],
       },
@@ -120,6 +123,7 @@ export const blogPosts: readonly BlogPost[] = [
       "Learn what may cause knee pain, how clinicians diagnose it, what treatment can involve, and when to consult an orthopedic doctor in Chakan.",
     category: "Orthopaedics",
     published: "2026-12-05",
+    updated: "2026-12-06",
     image: specialityPhotos.health.detail,
     intro:
       "Knee pain can start during a game, after a long shift on your feet or gradually on everyday walks. Where it hurts, when it started and what makes it worse can help a clinician decide what to check. If you are considering seeing an orthopedic doctor in Chakan, this guide explains common knee pain causes, symptoms worth reporting and what to expect from an assessment.",
@@ -149,6 +153,7 @@ export const blogPosts: readonly BlogPost[] = [
           "Build up the length and intensity of walks or exercise gradually.",
           "Choose supportive footwear for work or activity.",
           "Ask about a strength or low-impact exercise plan that fits your symptoms.",
+          "At your appointment, describe any work tasks or sports movements you want to return to.",
         ],
       },
       {
@@ -188,8 +193,8 @@ export const blogPosts: readonly BlogPost[] = [
         url: "https://www.nhs.uk/symptoms/knee-pain/",
       },
       {
-        label: "NHS inform — knee osteoarthritis",
-        url: "https://www.nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/leg-and-foot-problems-and-conditions/knee-osteoarthritis/",
+        label: "NHS — osteoarthritis treatment and support",
+        url: "https://www.nhs.uk/conditions/osteoarthritis/treatment/",
       },
     ],
   },
@@ -201,6 +206,7 @@ export const blogPosts: readonly BlogPost[] = [
       "Understand irregular periods, PCOS symptoms, pelvic pain and preventive care, with guidance on when to visit a gynecologist in Chakan.",
     category: "Women’s health",
     published: "2026-12-05",
+    updated: "2026-12-06",
     image: specialityPhotos.opd.detail,
     intro:
       "Changes in your period, pelvic discomfort or unusual discharge can raise questions about what is normal for you. Many common women's health problems have overlapping symptoms, and their causes can vary with age, medications and pregnancy. If you are looking for a gynecologist in Chakan, knowing which changes to track can make your consultation more useful and help you recognise when to seek care sooner.",
@@ -216,6 +222,7 @@ export const blogPosts: readonly BlogPost[] = [
           "When each period started, how long it lasted and how heavy it was.",
           "Any bleeding outside your usual cycle, pelvic pain or changes in discharge.",
           "Current medicines, contraception, pregnancy test results and prior reports.",
+          "Any concerns you want to discuss privately, such as pain during sex or a change in bleeding.",
         ],
       },
       {

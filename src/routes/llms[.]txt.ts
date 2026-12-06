@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { blogPosts } from "@/lib/blog-data";
-import { hospital, specialties } from "@/lib/hospital-data";
+import { doctorProfiles, hospital, specialties } from "@/lib/hospital-data";
 import { siteOrigin } from "@/lib/seo";
 
 export const Route = createFileRoute("/llms.txt")({
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/llms.txt")({
         const lines = [
           `# ${hospital.name}`,
           "",
-          `> A ${hospital.beds}-bed multispeciality hospital in ${hospital.shortLocation}.`,
+          `> A ${hospital.beds}-bed multispeciality hospital in ${hospital.shortLocation}, established in ${hospital.established}.`,
           "",
           `Address: ${hospital.location}.`,
           `Hospital phone numbers: ${hospital.phone} and ${hospital.alternatePhone}.`,
@@ -22,7 +22,8 @@ export const Route = createFileRoute("/llms.txt")({
           "",
           "## Hospital information",
           "",
-          link("About the hospital", "/about", "Hospital overview and physician profile."),
+          link("About the hospital", "/about", "Hospital overview and patient questions."),
+          link(doctorProfiles[0].name, "/about#doctor", doctorProfiles[0].qualifications + "."),
           link("Facilities", "/facilities", "Services and hospital spaces."),
           link("Patient information", "/patient-information", "Preparing for a visit."),
           link("Appointment enquiry", "/appointment", "Ask about appointment availability."),
@@ -37,6 +38,10 @@ export const Route = createFileRoute("/llms.txt")({
           ...blogPosts.map(({ title, slug, description }) =>
             link(title, `/blog/${slug}`, description),
           ),
+          "",
+          "## Optional",
+          "",
+          link("Sitemap", "/sitemap", "Links to all public pages."),
           "",
         ];
 

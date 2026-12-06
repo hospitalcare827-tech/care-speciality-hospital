@@ -266,7 +266,8 @@ export function HomePageContent({
           <img
             alt="ICU room with two beds separated by blue privacy curtains"
             className="aspect-[4/3] w-full rounded-3xl object-cover"
-            fetchPriority="high"
+            loading="lazy"
+            decoding="async"
             src={icuRoom}
             srcSet={`${mobileIcuRoom} 640w, ${icuRoom} 1000w`}
             sizes="(min-width: 1024px) 48vw, 90vw"

@@ -171,6 +171,27 @@ export function AboutPage() {
             </Button>
           </div>
         </article>
+        <div className="mt-8">
+          <Faq
+            items={[
+              [
+                "Who is Dr. Sachin S. Kshirsagar?",
+                "Dr. Sachin S. Kshirsagar is the general physician listed at Care Speciality Hospital in Chakan. His listed qualifications are MD (General Physician), PGDEMS, DIHM (Ruby Hall Clinic, Pune) and Fellow in Internal Medicine. His profile lists 10 years of experience. Call the hospital for current consultation times.",
+              ],
+              [
+                "How many beds does Care Speciality Hospital have?",
+                <>
+                  Care Speciality Hospital has 25 beds. The hospital is in Medankarwadi, Chakan, and
+                  was established in 2018. See the{" "}
+                  <Link className="action-link" to="/facilities">
+                    hospital facilities
+                  </Link>{" "}
+                  for an overview, or contact the team to ask about current availability.
+                </>,
+              ],
+            ]}
+          />
+        </div>
       </section>
       <ContactBand />
     </InnerPage>
@@ -355,6 +376,38 @@ export function FacilitiesPage() {
         </div>
         <h2 className="section-title mb-7">Hospital spaces</h2>
         <FacilityPlaceholderList full />
+        <div className="mt-8">
+          <Faq
+            items={[
+              [
+                "Which medical services are available at Care Speciality Hospital?",
+                <>
+                  The hospital lists general medicine, paediatrics, surgery, orthopaedics,
+                  industrial trauma care, emergency services, maternity care and OPD. Check the{" "}
+                  <Link className="action-link" to="/specialities">
+                    specialities overview
+                  </Link>{" "}
+                  or call the hospital to confirm which consultation is available before you visit.
+                </>,
+              ],
+              [
+                "What facilities are available at the hospital?",
+                "The hospital lists an intensive care unit, patient rooms, wards and consultation areas. It also lists a pharmacy, laboratory and physiotherapy. The hospital team can confirm access to a particular facility or service for your planned visit.",
+              ],
+              [
+                "Does Care Speciality Hospital provide emergency services?",
+                <>
+                  Emergency services are available at Care Speciality Hospital in Medankarwadi,
+                  Chakan. For an urgent concern,{" "}
+                  <a className="action-link" href={hospital.phoneLink}>
+                    call {hospital.phone}
+                  </a>{" "}
+                  directly. The appointment and contact forms are for enquiries and open WhatsApp.
+                </>,
+              ],
+            ]}
+          />
+        </div>
       </section>
       <ContactBand />
     </InnerPage>
@@ -363,15 +416,17 @@ export function FacilitiesPage() {
 
 export function Faq({ items }: { items: readonly (readonly [string, ReactNode])[] }) {
   return (
-    <div className="max-w-3xl">
+    <section className="max-w-3xl">
       <h2 className="section-title mb-6">Frequently asked questions</h2>
       {items.map(([question, answer]) => (
         <details className="mb-3 rounded-xl border bg-white p-5" key={question}>
-          <summary className="cursor-pointer font-semibold">{question}</summary>
+          <summary className="cursor-pointer font-semibold">
+            <h3 className="inline">{question}</h3>
+          </summary>
           <p className="mt-3 leading-7 text-muted-foreground">{answer}</p>
         </details>
       ))}
-    </div>
+    </section>
   );
 }
 
@@ -606,6 +661,38 @@ export function ContactPage() {
             </p>
           </div>
         </div>
+        <div className="lg:col-span-2">
+          <Faq
+            items={[
+              [
+                "Where is Care Speciality Hospital located in Chakan?",
+                <>
+                  Care Speciality Hospital is at {hospital.location}. Use{" "}
+                  <a className="action-link" href={directions} target="_blank" rel="noreferrer">
+                    Google Maps directions
+                  </a>{" "}
+                  to plan your route, or use the entrance photo above to recognise the hospital.
+                </>,
+              ],
+              [
+                "How can I contact Care Speciality Hospital?",
+                <>
+                  Call{" "}
+                  <a className="action-link" href={hospital.phoneLink}>
+                    {hospital.phone}
+                  </a>{" "}
+                  or{" "}
+                  <a className="action-link" href={hospital.alternatePhoneLink}>
+                    {hospital.alternatePhone}
+                  </a>
+                  . You can also use the form above to open a WhatsApp message. The hospital team
+                  can help you check consultation availability, directions and what to bring to your
+                  visit.
+                </>,
+              ],
+            ]}
+          />
+        </div>
       </div>
     </InnerPage>
   );
@@ -620,6 +707,24 @@ export function AppointmentPage({ service }: { service: string | undefined }) {
       <AppointmentSection
         initialSpeciality={specialties.find((item) => item.slug === service)?.name ?? ""}
       />
+      <div className="page-wrap section-space">
+        <Faq
+          items={[
+            [
+              "How can I enquire about an appointment?",
+              <>
+                Use the form to share your preferred service and visit date. It opens a prefilled
+                message in WhatsApp that you can send to the hospital. Wait for the team to confirm
+                availability before travelling, or use the{" "}
+                <Link className="action-link" to="/contact">
+                  contact page
+                </Link>{" "}
+                to call directly.
+              </>,
+            ],
+          ]}
+        />
+      </div>
       <ContactBand />
     </InnerPage>
   );
