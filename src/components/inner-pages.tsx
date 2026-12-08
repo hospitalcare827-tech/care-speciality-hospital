@@ -43,6 +43,15 @@ import officePhoto from "@/assets/gallery-office.webp";
 import receptionPhoto from "@/assets/WhatsApp Image 2026-12-05 at 8.52.21 PM (1).jpeg";
 import entrancePhoto from "@/assets/WhatsApp Image 2026-12-05 at 8.52.21 PM (4).jpeg";
 import exteriorPhoto from "@/assets/WhatsApp Image 2026-12-05 at 8.52.21 PM (5).jpeg";
+import icuEquipment from "@/assets/WhatsApp Image 2026-12-05 at 8.52.14 PM.jpeg";
+import bedsideEquipment from "@/assets/WhatsApp Image 2026-12-05 at 8.52.17 PM.jpeg";
+import patientRoom from "@/assets/WhatsApp Image 2026-12-05 at 8.52.19 PM.jpeg";
+import hospitalSign from "@/assets/WhatsApp Image 2026-12-05 at 8.52.21 PM (2).jpeg";
+import officeDesk from "@/assets/WhatsApp Image 2026-12-05 at 8.52.21 PM (3).jpeg";
+import outdoorArea from "@/assets/WhatsApp Image 2026-12-05 at 8.52.21 PM (6).jpeg";
+import patientWard from "@/assets/WhatsApp Image 2026-12-05 at 8.52.21 PM.jpeg";
+import wardInterior from "@/assets/WhatsApp Image 2026-12-05 at 8.52.22 PM (1).jpeg";
+import workstation from "@/assets/WhatsApp Image 2026-12-05 at 8.52.22 PM.jpeg";
 import patientPhoto from "@/assets/stock/patient-info.jpg";
 import { specialityPhotos } from "@/lib/stock-photos";
 
@@ -515,6 +524,56 @@ const galleryPhotos = [
     alt: "Man seated at a desk decorated with flowers",
     title: "Hospital office",
     imageClassName: "object-[center_35%]",
+  },
+  {
+    src: icuEquipment,
+    alt: "Medical equipment beside a hospital bed",
+    title: "ICU equipment",
+  },
+  {
+    src: bedsideEquipment,
+    alt: "Medical equipment beside a blue hospital bed",
+    title: "Bedside equipment",
+  },
+  {
+    src: patientRoom,
+    alt: "Blue hospital beds in a patient room",
+    title: "Patient room",
+  },
+  {
+    src: hospitalSign,
+    alt: "Illuminated Care Speciality Hospital logo",
+    title: "Hospital signage",
+  },
+  {
+    src: officeDesk,
+    alt: "Desk and computer in a hospital office",
+    title: "Office desk",
+  },
+  {
+    src: entrancePhoto,
+    alt: "Care Speciality Hospital entrance with illuminated signage",
+    title: "Hospital entrance",
+  },
+  {
+    src: outdoorArea,
+    alt: "Paved outdoor area at the hospital",
+    title: "Hospital outdoor area",
+  },
+  {
+    src: patientWard,
+    alt: "Patient beds with privacy curtains",
+    title: "Patient ward",
+  },
+  {
+    src: wardInterior,
+    alt: "Air conditioner mounted above a privacy curtain",
+    title: "Ward interior",
+  },
+  {
+    src: workstation,
+    alt: "Hospital desk with equipment and wall notices",
+    title: "Hospital workstation",
   },
 ];
 
