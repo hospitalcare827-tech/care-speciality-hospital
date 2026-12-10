@@ -29,7 +29,7 @@ import {
   doctorProfiles,
   hospitalServices,
 } from "@/lib/hospital-data";
-import doctorPortrait from "@/assets/doctor-portrait.webp";
+import doctorPortrait from "@/assets/sachin kshirsager.png";
 import hospitalExteriorVideo from "@/assets/hospital_exterior.mp4";
 import hospitalExteriorPoster from "@/assets/hospital-exterior-poster.webp";
 import breadcrumbImage from "@/assets/clinical-banner.webp";
@@ -157,7 +157,7 @@ export function AboutPage() {
         className="page-wrap section-space scroll-mt-28"
       >
         <h2 id="doctor-heading" className="section-title mb-7">
-          Meet our physician
+          Meet our hospital owner
         </h2>
         <article className="surface grid gap-6 sm:grid-cols-[minmax(0,1fr)_2fr] sm:items-center">
           <img
@@ -167,7 +167,7 @@ export function AboutPage() {
             loading="lazy"
           />
           <div>
-            <p className="text-sm font-semibold text-primary">{doctor.service}</p>
+            <p className="text-sm font-semibold text-primary">{doctor.role}</p>
             <h3 className="mt-2 text-2xl font-bold">{doctor.name}</h3>
             <p className="mt-3 text-muted-foreground">{doctor.qualifications}</p>
             <p className="mt-2 text-muted-foreground">{doctor.experience}</p>

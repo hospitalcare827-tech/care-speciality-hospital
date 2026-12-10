@@ -39,12 +39,35 @@ export const doctorProfiles = [
   {
     slug: "sachin-s-kshirsagar",
     name: "Dr Sachin S Kshirsagar",
+    role: "Hospital Owner & Physician",
     service: "Medicine",
     qualifications:
       "MD (General Physician), PGDEMS, DIHM (Ruby Hall Clinic, Pune), Fellow in Internal Medicine",
     experience: "10 years of experience",
     schedule: "Contact the hospital for current consultation times",
   },
+] as const;
+
+// Roster transcribed from the hospital's handwritten list. Confirm spellings and
+// degree wording with the hospital before publishing.
+export const doctorDirectory = [
+  { name: "Dr Vishal Birdawde", service: "General Surgery", qualifications: "MBBS, MS" },
+  { name: "Dr Yogesh Yelwande", service: "Surgery", qualifications: "BAMS, MS" },
+  { name: "Dr Mayur Unde", service: "Proctology", qualifications: "BAMS, MS" },
+  {
+    name: "Dr Pritam Titar",
+    service: "Cardiology",
+    qualifications: "MBBS, MD (Medicine), DM (Cardiology)",
+  },
+  {
+    name: "Dr Abhijeet Ghangale",
+    service: "Neurosurgery",
+    qualifications: "MBBS, MS (Neurosurgery)",
+  },
+  { name: "Dr Shashikant Saule", service: "Diabetology", qualifications: "MBBS, D. Diab" },
+  { name: "Dr Lemle S.", service: "Anaesthesia", qualifications: "MBBS, DA" },
+  { name: "Dr Kiran Nandhekar", service: "Gynaecology", qualifications: "MBBS, DGO" },
+  { name: "Dr Sachinkumar Aiwale", service: "Orthopaedics", qualifications: "MBBS, MS (Ortho)" },
 ] as const;
 
 export const specialties = [
@@ -90,6 +113,7 @@ export const mainNavigation = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Facilities", to: "/facilities" },
+  { label: "Doctors", to: "/doctors" },
   { label: "Gallery", to: "/gallery" },
   { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" },
